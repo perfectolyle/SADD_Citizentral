@@ -1,0 +1,268 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Staff Dashboard - GOV.PH</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#e1e8fd",
+                        "surface-bright": "#f9f9ff",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "on-surface-variant": "#444651",
+                        "secondary-fixed-dim": "#4fdbc8",
+                        "secondary": "#006b5f",
+                        "on-tertiary-fixed": "#341100",
+                        "on-secondary-container": "#006f64",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#edf0ff",
+                        "primary": "#00236f",
+                        "surface-container": "#e9edff",
+                        "tertiary": "#4b1c00",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#264191",
+                        "on-primary-fixed": "#00164e",
+                        "background": "#f9f9ff",
+                        "tertiary-fixed-dim": "#ffb691",
+                        "surface-container-highest": "#dce2f7",
+                        "surface": "#f9f9ff",
+                        "surface-variant": "#dce2f7",
+                        "on-tertiary-fixed-variant": "#773205",
+                        "on-secondary-fixed": "#00201c",
+                        "primary-container": "#1e3a8a",
+                        "inverse-primary": "#b6c4ff",
+                        "surface-tint": "#4059aa",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#71f8e4",
+                        "surface-container-low": "#f1f3ff",
+                        "secondary-container": "#6df5e1",
+                        "on-background": "#141b2b",
+                        "tertiary-container": "#6e2c00",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#141b2b",
+                        "outline": "#757682",
+                        "on-secondary-fixed-variant": "#005048",
+                        "outline-variant": "#c5c5d3",
+                        "on-primary-container": "#90a8ff",
+                        "on-tertiary-container": "#f39461",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#ffdbcb",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#293040",
+                        "primary-fixed": "#dce1ff",
+                        "surface-dim": "#d3daef"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-[#f9f9ff]/80 backdrop-blur-xl text-blue-900 dark:text-blue-100 docked full-width top-0 sticky z-50 flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-2xl" data-icon="account_balance" style="">account_balance</span>
+<span class="text-xl font-black text-blue-900 dark:text-blue-200 tracking-tighter" style=""><span style="font-family: Inter;">Citizen Central</span></span>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex gap-6 items-center mr-4">
+<span class="text-blue-900 dark:text-blue-400 font-bold cursor-pointer transition-colors" style="">Home</span>
+<span class="text-slate-500 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-200 cursor-pointer transition-colors" style="">Services</span>
+<span class="text-slate-500 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-200 cursor-pointer transition-colors" style="">Files</span>
+</div>
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-outline-variant/20" data-alt="Close up of a professional Asian government official in a clean white business shirt, soft studio lighting, professional headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvU7ErYAO1VhPiOhllRjdOmdy8ukD5eu1RRcAX1xV7xggd1aJMQW9j5LdSPBNkaCLTKIa9dUEiq7-I3PRrYKFpuUTvtA_vlxQuGf0p8y6HaQXBeKX2CLRaRi-QhvCzg3YypzxW25Ta-La0kTAa-GE00cX-hv25ebVPxUPEtOgn-gJr-3p75vh2-d9BJakdTv1bXx1NUFDx-TW_BPXh-Cq60xvhany1oMtZ2yLSQEaE60zCPC1lrkRXFQYMbu6enJTPmbmJuKiK-38" style="">
+</div>
+</header>
+<main class="max-w-5xl mx-auto px-6 py-8 pb-32">
+<!-- Dashboard Welcome Section -->
+<section class="mb-10">
+<p class="text-label-sm font-bold uppercase tracking-[0.05em] text-on-surface-variant mb-1" style="">Internal Operations</p>
+<h1 class="text-4xl font-extrabold tracking-tight text-primary leading-tight" style="">Staff Dashboard</h1>
+<p class="text-on-surface-variant text-lg mt-2" style="">Managing citizen requests and daily civic operations.</p>
+</section>
+<!-- Metrics Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
+<!-- Metric Card 1 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border-b-2 border-secondary flex flex-col justify-between h-40">
+<div class="flex justify-between items-start">
+<span class="text-sm font-semibold text-on-surface-variant uppercase tracking-wider" style="">Due Today</span>
+<span class="material-symbols-outlined text-secondary" data-icon="pending_actions" style="">pending_actions</span>
+</div>
+<div>
+<span class="text-5xl font-black text-on-surface tracking-tighter" style="">24</span>
+<span class="text-secondary text-sm font-bold block mt-1" style="">+3 since morning</span>
+</div>
+</div>
+<!-- Metric Card 2 -->
+<div class="bg-primary text-on-primary p-6 rounded-xl flex flex-col justify-between h-40">
+<div class="flex justify-between items-start">
+<span class="text-sm font-semibold opacity-80 uppercase tracking-wider" style="">Completed</span>
+<span class="material-symbols-outlined" data-icon="task_alt" style="">task_alt</span>
+</div>
+<div>
+<span class="text-5xl font-black tracking-tighter" style="">142</span>
+<span class="text-primary-fixed-dim text-sm font-bold block mt-1" style="">94% Daily Target</span>
+</div>
+</div>
+<!-- Metric Card 3 -->
+<div class="bg-surface-container-low p-6 rounded-xl flex flex-col justify-between h-40">
+<div class="flex justify-between items-start">
+<span class="text-sm font-semibold text-on-surface-variant uppercase tracking-wider" style="">Average Wait</span>
+<span class="material-symbols-outlined text-primary" data-icon="timer" style="">timer</span>
+</div>
+<div>
+<span class="text-5xl font-black text-on-surface tracking-tighter" style="">18m</span>
+<span class="text-on-surface-variant text-sm font-bold block mt-1" style="">Faster than yesterday</span>
+</div>
+</div>
+</section>
+<!-- Queue Section -->
+<section>
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-2xl font-bold text-primary tracking-tight" style="">Pending Queue</h2>
+<div class="flex gap-2">
+<button class="bg-surface-container-high px-4 py-2 rounded-lg text-sm font-bold text-on-primary-fixed-variant flex items-center gap-2" style="">
+<span class="material-symbols-outlined text-lg" data-icon="filter_list" style="">filter_list</span>
+                        Filter
+                    </button>
+</div>
+</div>
+<!-- List Layout (Modified for Editorial Style) -->
+<div class="space-y-4">
+<!-- Request Item 1 -->
+<div class="bg-surface-container-low hover:bg-surface-container-lowest transition-all group p-5 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-highest rounded-full flex items-center justify-center text-primary font-bold" style="">
+                            AL
+                        </div>
+<div>
+<p class="font-bold text-on-surface text-lg" style="">Amara L. Santillan</p>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="bg-primary-fixed-dim/30 text-on-primary-fixed-variant px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide" style="">Passport Renewal</span>
+<span class="text-on-surface-variant text-xs flex items-center gap-1" style="">
+<span class="material-symbols-outlined text-xs" data-icon="schedule" style="">schedule</span>
+                                    14 min ago
+                                </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex-1 md:flex-none px-6 py-2.5 rounded-lg border border-outline-variant/30 text-error font-bold text-sm hover:bg-error-container transition-colors" style="">
+                            Reject
+                        </button>
+<button class="flex-1 md:flex-none px-6 py-2.5 rounded-lg bg-primary text-on-primary font-bold text-sm hover:opacity-90 active:scale-95 transition-all shadow-lg shadow-primary/10" style="">
+                            Approve
+                        </button>
+</div>
+</div>
+<!-- Request Item 2 -->
+<div class="bg-surface-container-low hover:bg-surface-container-lowest transition-all group p-5 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-highest rounded-full flex items-center justify-center text-primary font-bold" style="">
+                            JM
+                        </div>
+<div>
+<p class="font-bold text-on-surface text-lg" style="">Juan Miguel Reyes</p>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="bg-secondary-container/50 text-on-secondary-container px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide" style="">Business Permit</span>
+<span class="text-on-surface-variant text-xs flex items-center gap-1" style="">
+<span class="material-symbols-outlined text-xs" data-icon="schedule" style="">schedule</span>
+                                    32 min ago
+                                </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex-1 md:flex-none px-6 py-2.5 rounded-lg border border-outline-variant/30 text-error font-bold text-sm hover:bg-error-container transition-colors" style="">
+                            Reject
+                        </button>
+<button class="flex-1 md:flex-none px-6 py-2.5 rounded-lg bg-primary text-on-primary font-bold text-sm hover:opacity-90 active:scale-95 transition-all shadow-lg shadow-primary/10" style="">
+                            Approve
+                        </button>
+</div>
+</div>
+<!-- Request Item 3 -->
+<div class="bg-surface-container-low hover:bg-surface-container-lowest transition-all group p-5 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-highest rounded-full flex items-center justify-center text-primary font-bold" style="">
+                            CP
+                        </div>
+<div>
+<p class="font-bold text-on-surface text-lg" style="">Clara P. De Leon</p>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="bg-tertiary-fixed-dim/40 text-on-tertiary-fixed-variant px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide" style="">PhilSys Update</span>
+<span class="text-on-surface-variant text-xs flex items-center gap-1" style="">
+<span class="material-symbols-outlined text-xs" data-icon="schedule" style="">schedule</span>
+                                    1 hour ago
+                                </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex-1 md:flex-none px-6 py-2.5 rounded-lg border border-outline-variant/30 text-error font-bold text-sm hover:bg-error-container transition-colors" style="">
+                            Reject
+                        </button>
+<button class="flex-1 md:flex-none px-6 py-2.5 rounded-lg bg-primary text-on-primary font-bold text-sm hover:opacity-90 active:scale-95 transition-all shadow-lg shadow-primary/10" style="">
+                            Approve
+                        </button>
+</div>
+</div>
+</div>
+<!-- Empty space for editorial balance -->
+<div class="mt-12 text-center p-8 border border-dashed border-outline-variant/30 rounded-2xl bg-surface-bright">
+<span class="material-symbols-outlined text-outline text-4xl mb-2" data-icon="inventory_2" style="">inventory_2</span>
+<p class="text-on-surface-variant font-medium" style="">8 more requests in the archival queue</p>
+<button class="mt-4 text-primary font-bold text-sm underline underline-offset-4 decoration-2" style="">View History</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Visible only on Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-8 pt-3 bg-white/90 dark:bg-slate-950/90 backdrop-blur-lg shadow-[0px_-12px_32px_rgba(20,27,43,0.06)] rounded-t-3xl">
+<div class="flex flex-col items-center justify-center bg-blue-50 dark:bg-blue-900/30 text-blue-900 dark:text-blue-200 rounded-xl px-4 py-2">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: &quot;FILL&quot; 1;">home</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1" style="">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 p-2">
+<span class="material-symbols-outlined" data-icon="grid_view" style="">grid_view</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1" style="">Services</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 p-2">
+<span class="material-symbols-outlined" data-icon="folder_open" style="">folder_open</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1" style="">Files</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 p-2">
+<span class="material-symbols-outlined" data-icon="person" style="">person</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1" style="">Profile</span>
+</div>
+</nav>
+</body></html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>GovPH CivicDirect - Citizen Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#b6c4ff",
+                        "surface": "#f9f9ff",
+                        "primary-container": "#1e3a8a",
+                        "tertiary-fixed": "#ffdbcb",
+                        "on-tertiary-fixed-variant": "#773205",
+                        "on-secondary-fixed": "#00201c",
+                        "on-background": "#141b2b",
+                        "inverse-on-surface": "#edf0ff",
+                        "surface-container-high": "#e1e8fd",
+                        "primary-fixed": "#dce1ff",
+                        "on-secondary-fixed-variant": "#005048",
+                        "on-primary-fixed": "#00164e",
+                        "tertiary": "#4b1c00",
+                        "surface-container": "#e9edff",
+                        "outline-variant": "#c5c5d3",
+                        "on-tertiary-container": "#f39461",
+                        "tertiary-container": "#6e2c00",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "surface-container-highest": "#dce2f7",
+                        "surface-bright": "#f9f9ff",
+                        "on-primary-container": "#90a8ff",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#71f8e4",
+                        "background": "#f9f9ff",
+                        "surface-container-low": "#f1f3ff",
+                        "outline": "#757682",
+                        "secondary-container": "#6df5e1",
+                        "primary": "#00236f",
+                        "on-primary-fixed-variant": "#264191",
+                        "surface-variant": "#dce2f7",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#d3daef",
+                        "secondary": "#006b5f",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#141b2b",
+                        "inverse-surface": "#293040",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#ffb691",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#341100",
+                        "on-secondary-container": "#006f64",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#444651",
+                        "surface-tint": "#4059aa",
+                        "secondary-fixed-dim": "#4fdbc8",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tonal-shift { border: none !important; }
+        .headline-md { font-size: 1.75rem; line-height: 1.4; font-weight: 700; }
+        .display-lg { font-size: 3.5rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
+        .label-sm { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center px-8 h-20 max-w-[1440px] mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-blue-900 dark:text-blue-50" style=""><span style="font-family: Inter; background-color: rgba(249, 249, 255, 0.8);">Citizen Central</span></span>
+<nav class="hidden md:flex gap-6 font-inter tracking-tight headline-md text-sm uppercase">
+<a class="text-blue-900 dark:text-blue-400 border-b-2 border-blue-900 dark:border-blue-400 pb-1" href="#" style="">Home</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors" href="#" style="">Services</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors" href="#" style="">Community</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative w-64">
+<input class="w-full bg-surface-container-low border-none rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-secondary" placeholder="Search services..." type="text">
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-slate-600 cursor-pointer scale-95 active:scale-90 transition-transform" style="">notifications</span>
+<span class="material-symbols-outlined text-slate-600 cursor-pointer scale-95 active:scale-90 transition-transform" style="">help_outline</span>
+</div>
+<img alt="User profile photo" class="w-10 h-10 rounded-full border-2 border-surface-container-highest" data-alt="Professional portrait of a Filipino man in a collared shirt, clean studio lighting, neutral background, modern corporate headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeze1WHsZlXRmAfS-d3KujUPNNMCf7sXuDxXLNmZD-tzSaNstWkb6DeW9cQ4-fCapkKtueAU1Pmjof-oyh6iFB0kw7X7dyhD1iRO2gVbo_DFsSGbV4fX6B_Z6sJL-wHDcC1Dgbh7nEHF3rezfZeVQ34-DxK1DwkAxgPDbB7ewh6i3o1AzT-M_g0TAtgrw2F37RZJN7VtvqaMYh3dNHoJ7q3zIKma7M3yYx6nvpZdYpTmFcUbmiPu3B98IvLz3I59woNJ1GzRs-NvI" style="">
+</div>
+</div>
+</header>
+<div class="flex pt-20">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-20 h-[calc(100vh-5rem)] w-64 bg-slate-50 dark:bg-slate-950 flex flex-col p-4 gap-2 tonal-shift bg-slate-100 dark:bg-slate-900/50">
+<div class="px-4 py-6 mb-4">
+<p class="font-inter text-sm font-medium text-blue-900 dark:text-blue-400 uppercase tracking-widest label-sm" style="">Service Portal</p>
+<h3 class="text-blue-900 dark:text-blue-400 font-bold" style="">Verified Citizen</h3>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 bg-blue-50 dark:bg-blue-900/20 text-blue-900 dark:text-blue-300 border-l-4 border-blue-900 dark:border-blue-500 font-inter text-sm font-medium translate-x-1 duration-200" href="#" style="">
+<span class="material-symbols-outlined" style="">dashboard</span>
+                    Dashboard
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-all font-inter text-sm font-medium" href="#" style="">
+<span class="material-symbols-outlined" style="">account_balance</span>
+                    Services
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-all font-inter text-sm font-medium" href="#" style="">
+<span class="material-symbols-outlined" style="">mail</span>
+                    Inbox
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-all font-inter text-sm font-medium" href="#" style="">
+<span class="material-symbols-outlined" style="">description</span>
+                    Documents
+                </a>
+</nav>
+<button class="mt-8 mx-4 bg-primary text-on-primary py-3 px-4 rounded-xl text-sm font-bold shadow-sm hover:opacity-90 transition-opacity" style="">
+                New Application
+            </button>
+<div class="mt-auto space-y-1 border-t border-slate-200/20 pt-4">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-all font-inter text-sm font-medium" href="#" style="">
+<span class="material-symbols-outlined" style="">settings</span>
+                    Settings
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-all font-inter text-sm font-medium" href="#" style="">
+<span class="material-symbols-outlined" style="">contact_support</span>
+                    Help Center
+                </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 w-full p-12 max-w-[1184px]">
+<!-- Welcome Header -->
+<section class="mb-16">
+<p class="label-sm text-on-surface-variant mb-4" style="">Monday, May 20, 2024</p>
+<h1 class="display-lg text-primary" style="">Mabuhay, Lorein!</h1>
+<p class="body-lg text-on-surface-variant mt-4 max-w-2xl" style="">
+                    Welcome back to your civic command center. You have <span class="font-bold text-primary" style="">2 pending approvals</span> and your new Passport is ready for delivery.
+                </p>
+</section>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Active Requests Card -->
+<div class="col-span-8 bg-surface-container-lowest p-8 rounded-xl shadow-sm">
+<div class="flex justify-between items-end mb-8">
+<div>
+<p class="label-sm text-secondary mb-1" style="">In Progress</p>
+<h2 class="headline-md text-on-surface" style="">Active Requests</h2>
+</div>
+<a class="text-sm font-semibold text-primary hover:underline" href="#" style="">View All</a>
+</div>
+<div class="space-y-6">
+<div class="flex items-center gap-6 p-4 rounded-xl bg-surface-container-low group hover:bg-surface-container transition-colors">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="">badge</span>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-on-surface" style="">Digital National ID Renewal</h4>
+<p class="text-sm text-on-surface-variant" style="">Submitted 2 days ago • Stage 3 of 4</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 rounded-full bg-primary-fixed-dim text-on-primary-fixed text-xs font-bold uppercase tracking-tight" style="">Processing</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors" style="">chevron_right</span>
+</div>
+</div>
+<div class="flex items-center gap-6 p-4 rounded-xl bg-surface-container-low group hover:bg-surface-container transition-colors">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" style="">home_work</span>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-on-surface" style="">Business Permit Application</h4>
+<p class="text-sm text-on-surface-variant" style="">Awaiting Document Verification</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-xs font-bold uppercase tracking-tight" style="">Action Required</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors" style="">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Verified Files Summary -->
+<div class="col-span-4 bg-primary text-on-primary p-8 rounded-xl flex flex-col justify-between relative overflow-hidden">
+<div class="z-10">
+<h2 class="headline-md mb-2" style="">Verified Files</h2>
+<p class="text-on-primary-container text-sm" style="">Centralized Secure Vault</p>
+</div>
+<div class="mt-8 z-10">
+<div class="text-5xl font-black mb-2" style="">12</div>
+<p class="label-sm opacity-80" style="">Digital Documents Secured</p>
+</div>
+<div class="mt-8 z-10 flex gap-2">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: &quot;FILL&quot; 1;">description</span>
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: &quot;FILL&quot; 1;">history_edu</span>
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: &quot;FILL&quot; 1;">workspace_premium</span>
+</div>
+<!-- Decorative Gradient -->
+<div class="absolute -right-10 -bottom-10 w-40 h-40 bg-primary-container rounded-full blur-3xl opacity-50"></div>
+</div>
+<!-- Suggested Services Grid -->
+<div class="col-span-12 mt-4">
+<h3 class="headline-md mb-8 text-on-surface" style="">Suggested Services</h3>
+<div class="grid grid-cols-4 gap-6">
+<div class="bg-surface-container-low p-6 rounded-xl hover:bg-surface-container-high transition-all cursor-pointer group">
+<span class="material-symbols-outlined text-primary mb-4 block group-hover:scale-110 transition-transform" style="">payments</span>
+<h5 class="font-bold text-on-surface mb-2" style="">Taxes &amp; Revenue</h5>
+<p class="text-xs text-on-surface-variant leading-relaxed" style="">Filing, assessment, and real property tax payments.</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl hover:bg-surface-container-high transition-all cursor-pointer group">
+<span class="material-symbols-outlined text-primary mb-4 block group-hover:scale-110 transition-transform" style="">health_and_safety</span>
+<h5 class="font-bold text-on-surface mb-2" style="">Social Services</h5>
+<p class="text-xs text-on-surface-variant leading-relaxed" style="">PhilHealth, SSS, and community health programs.</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl hover:bg-surface-container-high transition-all cursor-pointer group">
+<span class="material-symbols-outlined text-primary mb-4 block group-hover:scale-110 transition-transform" style="">school</span>
+<h5 class="font-bold text-on-surface mb-2" style="">Education &amp; Grants</h5>
+<p class="text-xs text-on-surface-variant leading-relaxed" style="">Scholarships, transcripts, and certification requests.</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl hover:bg-surface-container-high transition-all cursor-pointer group">
+<span class="material-symbols-outlined text-primary mb-4 block group-hover:scale-110 transition-transform" style="">directions_car</span>
+<h5 class="font-bold text-on-surface mb-2" style="">Transport &amp; LTO</h5>
+<p class="text-xs text-on-surface-variant leading-relaxed" style="">License renewal and vehicle registration status.</p>
+</div>
+</div>
+</div>
+<!-- Recent Activity Timeline (Editorial Stepper) -->
+<div class="col-span-12 mt-12 bg-surface-container-lowest p-10 rounded-xl">
+<h3 class="headline-md mb-12 text-on-surface" style="">Timeline of Civic Engagement</h3>
+<div class="flex flex-col md:flex-row gap-8 lg:gap-16"><!-- Timeline Item 01 -->
+<div class="flex-1 flex gap-4 min-w-0">
+<div class="flex flex-col items-center flex-shrink-0">
+<div class="text-2xl font-black text-on-surface-variant opacity-40" style="">01</div>
+<div class="w-0.5 h-full bg-outline-variant/30 my-2"></div>
+</div>
+<div class="pb-12 pr-4">
+<p class="label-sm text-on-surface-variant mb-2" style="">Today, 10:24 AM</p>
+<h4 class="font-bold text-on-surface text-lg leading-tight" style="">Passport Released</h4>
+<p class="text-on-surface-variant mt-2 text-sm leading-relaxed" style="">DFA Aseana confirmed the release of your electronic passport. Delivery scheduled via CourierPH.</p>
+</div>
+</div>
+<!-- Timeline Item 02 (Active) -->
+<div class="flex-1 flex gap-4 min-w-0">
+<div class="flex flex-col items-center flex-shrink-0">
+<div class="text-2xl font-black text-secondary" style="">02</div>
+<div class="w-0.5 h-full bg-secondary my-2"></div>
+</div>
+<div class="pb-12 pr-4">
+<p class="label-sm text-secondary font-bold mb-2" style="">May 18, 2024</p>
+<h4 class="font-bold text-on-surface text-lg leading-tight" style="">Voter Status Updated</h4>
+<p class="text-on-surface-variant mt-2 text-sm leading-relaxed" style="">COMELEC verified your biometrics update for the upcoming regional elections.</p>
+</div>
+</div>
+<!-- Timeline Item 03 -->
+<div class="flex-1 flex gap-4 min-w-0">
+<div class="flex flex-col items-center flex-shrink-0">
+<div class="text-2xl font-black text-on-surface-variant opacity-40" style="">03</div>
+<div class="w-0.5 h-full bg-outline-variant/30 my-2"></div>
+</div>
+<div class="pb-12">
+<p class="label-sm text-on-surface-variant mb-2" style="">May 15, 2024</p>
+<h4 class="font-bold text-on-surface text-lg leading-tight" style="">Payment Confirmed</h4>
+<p class="text-on-surface-variant mt-2 text-sm leading-relaxed" style="">Real Property Tax (Amilyar) for Q2 2024 successfully processed via CivicPay.</p>
+</div>
+</div></div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full py-12 mt-auto bg-slate-50 dark:bg-slate-950 border-t border-slate-200/20 dark:border-slate-800/20">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 max-w-[1440px] mx-auto">
+<div class="mb-6 md:mb-0">
+<span class="font-black text-blue-900 dark:text-blue-50" style="">GovPH CivicDirect</span>
+<p class="font-inter text-xs tracking-wide uppercase text-slate-500 dark:text-slate-400 mt-2" style="">© 2024 Government of the Philippines. All Rights Reserved.</p>
+</div>
+<div class="flex gap-8 font-inter text-xs tracking-wide uppercase">
+<a class="text-slate-500 dark:text-slate-400 hover:underline decoration-blue-900/30 dark:decoration-blue-400/30 opacity-80 hover:opacity-100 transition-opacity" href="#" style="">Privacy Policy</a>
+<a class="text-slate-500 dark:text-slate-400 hover:underline decoration-blue-900/30 dark:decoration-blue-400/30 opacity-80 hover:opacity-100 transition-opacity" href="#" style="">Terms of Service</a>
+<a class="text-slate-500 dark:text-slate-400 hover:underline decoration-blue-900/30 dark:decoration-blue-400/30 opacity-80 hover:opacity-100 transition-opacity font-bold text-blue-900 dark:text-blue-400" href="#" style="">Accessibility</a>
+<a class="text-slate-500 dark:text-slate-400 hover:underline decoration-blue-900/30 dark:decoration-blue-400/30 opacity-80 hover:opacity-100 transition-opacity" href="#" style="">Contact Us</a>
+</div>
+</div>
+</footer>
+</body></html>

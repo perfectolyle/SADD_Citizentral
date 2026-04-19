@@ -1,0 +1,262 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Application Submitted | GovPH CivicDirect</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#b6c4ff",
+                        "surface": "#f9f9ff",
+                        "primary-container": "#1e3a8a",
+                        "tertiary-fixed": "#ffdbcb",
+                        "on-tertiary-fixed-variant": "#773205",
+                        "on-secondary-fixed": "#00201c",
+                        "on-background": "#141b2b",
+                        "inverse-on-surface": "#edf0ff",
+                        "surface-container-high": "#e1e8fd",
+                        "primary-fixed": "#dce1ff",
+                        "on-secondary-fixed-variant": "#005048",
+                        "on-primary-fixed": "#00164e",
+                        "tertiary": "#4b1c00",
+                        "surface-container": "#e9edff",
+                        "outline-variant": "#c5c5d3",
+                        "on-tertiary-container": "#f39461",
+                        "tertiary-container": "#6e2c00",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "surface-container-highest": "#dce2f7",
+                        "surface-bright": "#f9f9ff",
+                        "on-primary-container": "#90a8ff",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#71f8e4",
+                        "background": "#f9f9ff",
+                        "surface-container-low": "#f1f3ff",
+                        "outline": "#757682",
+                        "secondary-container": "#6df5e1",
+                        "primary": "#00236f",
+                        "on-primary-fixed-variant": "#264191",
+                        "surface-variant": "#dce2f7",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#d3daef",
+                        "secondary": "#006b5f",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#141b2b",
+                        "inverse-surface": "#293040",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#ffb691",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#341100",
+                        "on-secondary-container": "#006f64",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#444651",
+                        "surface-tint": "#4059aa",
+                        "secondary-fixed-dim": "#4fdbc8",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .tonal-shift { border: none !important; }
+        .no-border { border: none !important; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-50/80 backdrop-blur-xl shadow-sm h-20">
+<div class="flex justify-between items-center px-8 h-full max-w-[1440px] mx-auto">
+<div class="text-xl font-bold tracking-tighter text-blue-900" style=""><span style="font-family: Inter; background-color: rgba(249, 249, 255, 0.8);">Citizen Central</span></div>
+<nav class="hidden md:flex items-center space-x-8">
+<a class="font-inter tracking-tight headline-md text-slate-500 hover:text-blue-700 transition-colors" href="#" style="">Dashboard</a>
+<a class="font-inter tracking-tight headline-md text-blue-900 border-b-2 border-blue-900 pb-1" href="#" style="">Services</a>
+<a class="font-inter tracking-tight headline-md text-slate-500 hover:text-blue-700 transition-colors" href="#" style="">Inbox</a>
+<a class="font-inter tracking-tight headline-md text-slate-500 hover:text-blue-700 transition-colors" href="#" style="">Documents</a>
+</nav>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" style="">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low rounded-xl border-none focus:ring-2 focus:ring-secondary text-sm w-64" placeholder="Search services..." type="text">
+</div>
+<button class="text-slate-600 hover:text-blue-700 transition-transform scale-95 active:scale-90" style="">
+<span class="material-symbols-outlined" style="">notifications</span>
+</button>
+<button class="text-slate-600 hover:text-blue-700 transition-transform scale-95 active:scale-90" style="">
+<span class="material-symbols-outlined" style="">help_outline</span>
+</button>
+<img alt="User profile photo" class="w-10 h-10 rounded-full object-cover border-2 border-white shadow-sm" data-alt="professional portrait of a confident man with a warm smile in a well-lit office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYzsugGgBGL8n_AwnbaRLYj3OfnPs50AaH1XyzCTiHELwIkl02qwUvg9xETx3cauEKGLtVLR7DihH3mjMQcnq0CpGyO72fe_7MecM0nhScOJfuj38Arqc0fC12DgPmQjfhCtNpUylputHFyKgCw08dUxjcZN3vi_RJF3LGs08l9CZ3NnqENmnJRIzbY47Lu62dqPQqxq2TOCADEHMALfiaYUzfliuSmVyQH3Fc-wOifIrNao1357Jg7u-9orR_W3kySWCaCPfWBMQ" style="">
+</div>
+</div>
+</header>
+<div class="flex flex-1 pt-20">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-20 h-[calc(100vh-5rem)] w-64 bg-slate-50 tonal-shift bg-slate-100 hidden lg:flex flex-col p-4 gap-2">
+<div class="mb-6 px-4">
+<h3 class="text-blue-900 font-bold text-sm" style="">Service Portal</h3>
+<p class="text-xs text-slate-500" style="">Verified Citizen</p>
+</div>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-100 rounded-lg transition-all text-sm font-medium" href="#" style="">
+<span class="material-symbols-outlined" style="">dashboard</span> Dashboard
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 bg-blue-50 text-blue-900 border-l-4 border-blue-900 rounded-lg transition-all text-sm font-medium" href="#" style="">
+<span class="material-symbols-outlined" style="">account_balance</span> Services
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-100 rounded-lg transition-all text-sm font-medium" href="#" style="">
+<span class="material-symbols-outlined" style="">mail</span> Inbox
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-100 rounded-lg transition-all text-sm font-medium" href="#" style="">
+<span class="material-symbols-outlined" style="">description</span> Documents
+                </a>
+</div>
+<div class="mt-8 px-4">
+<button class="w-full py-3 bg-primary text-on-primary rounded-xl font-bold text-sm tracking-tight shadow-lg shadow-blue-900/20 active:scale-95 transition-transform" style="">
+                    New Application
+                </button>
+</div>
+<div class="mt-auto border-t border-slate-200/50 pt-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-all text-sm font-medium" href="#" style="">
+<span class="material-symbols-outlined" style="">settings</span> Settings
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-all text-sm font-medium" href="#" style="">
+<span class="material-symbols-outlined" style="">contact_support</span> Help Center
+                </a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 lg:ml-64 bg-surface p-8 lg:p-12 overflow-y-auto">
+<div class="max-w-4xl mx-auto">
+<!-- Success Header -->
+<section class="text-center mb-16">
+<div class="inline-flex items-center justify-center w-24 h-24 bg-secondary-container rounded-full mb-8 shadow-xl shadow-secondary/10">
+<span class="material-symbols-outlined text-on-secondary-container text-5xl" style="font-variation-settings: &quot;wght&quot; 700;">check</span>
+</div>
+<h1 class="text-[3.5rem] font-black tracking-tighter text-primary leading-tight mb-4" style="">Application Submitted</h1>
+<p class="text-xl text-on-surface-variant max-w-2xl mx-auto leading-relaxed" style="">
+                        Your application for the <span class="font-bold text-primary" style="">Unified Multipurpose ID (UMID)</span> has been successfully received by our system.
+                    </p>
+</section>
+<!-- Bento-style Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Reference Card -->
+<div class="md:col-span-5 bg-surface-container-lowest rounded-[2rem] p-8 shadow-[0px_12px_32px_rgba(20,27,43,0.06)] flex flex-col justify-between">
+<div>
+<span class="text-[0.6875rem] font-bold tracking-widest text-on-surface-variant uppercase mb-2 block" style="">Transaction Record</span>
+<h2 class="text-2xl font-bold text-primary mb-6" style="">Reference ID</h2>
+</div>
+<div class="bg-surface-container-low p-6 rounded-2xl mb-8">
+<span class="text-xs text-on-surface-variant block mb-1" style="">Copy and save this number</span>
+<div class="flex items-center justify-between">
+<span class="text-3xl font-black text-primary tracking-widest" style="">GP-7249-X01</span>
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors" style="">
+<span class="material-symbols-outlined text-primary" style="">content_copy</span>
+</button>
+</div>
+</div>
+<div class="space-y-4">
+<button class="w-full py-4 bg-primary text-on-primary rounded-xl font-bold flex items-center justify-center gap-2 transition-transform active:scale-95" style="">
+<span class="material-symbols-outlined" style="">download</span> Download Receipt
+                            </button>
+<button class="w-full py-4 bg-surface-container-high text-on-primary-fixed-variant rounded-xl font-bold flex items-center justify-center gap-2 transition-transform active:scale-95" style="">
+<span class="material-symbols-outlined" style="">print</span> Print Summary
+                            </button>
+</div>
+</div>
+<!-- Timeline Card -->
+<div class="md:col-span-7 bg-surface-container-low rounded-[2rem] p-8">
+<h3 class="text-2xl font-bold text-primary mb-8" style="">What's Next?</h3>
+<div class="space-y-0">
+<!-- Step 1: Active -->
+<div class="flex gap-6 pb-10 relative">
+<div class="flex flex-col items-center">
+<div class="w-10 h-10 rounded-full bg-secondary text-white flex items-center justify-center font-bold text-lg z-10" style="">1</div>
+<div class="w-0.5 h-full bg-outline-variant opacity-30 absolute top-10"></div>
+</div>
+<div class="pt-1">
+<h4 class="text-lg font-bold text-primary" style="">Verification Stage</h4>
+<p class="text-on-surface-variant leading-relaxed" style="">System automated check of submitted documents. Usually takes 24-48 hours.</p>
+<div class="mt-3 inline-flex items-center gap-2 bg-secondary-container px-3 py-1 rounded-full text-xs font-bold text-on-secondary-container" style="">
+<span class="material-symbols-outlined text-sm" style="">schedule</span> IN PROGRESS
+                                    </div>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="flex gap-6 pb-10 relative">
+<div class="flex flex-col items-center">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-bold text-lg z-10" style="">2</div>
+<div class="w-0.5 h-full bg-outline-variant opacity-30 absolute top-10"></div>
+</div>
+<div class="pt-1">
+<h4 class="text-lg font-bold text-on-surface-variant/70" style="">Biometric Schedule</h4>
+<p class="text-on-surface-variant/60 leading-relaxed" style="">You will receive an email and SMS to book your appointment at the nearest local center.</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="flex gap-6">
+<div class="flex flex-col items-center">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-bold text-lg z-10" style="">3</div>
+</div>
+<div class="pt-1">
+<h4 class="text-lg font-bold text-on-surface-variant/70" style="">Final Processing</h4>
+<p class="text-on-surface-variant/60 leading-relaxed" style="">ID printing and courier dispatch to your registered address.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Assistance Footer -->
+<div class="mt-16 bg-primary text-white rounded-[2rem] p-10 flex flex-col md:flex-row items-center justify-between gap-8 overflow-hidden relative">
+<div class="relative z-10">
+<h3 class="text-3xl font-bold tracking-tight mb-2" style="">Need help with your application?</h3>
+<p class="text-blue-200 text-lg" style="">Our 24/7 Citizen Support is here to assist you with any questions.</p>
+</div>
+<div class="flex gap-4 relative z-10">
+<button class="px-8 py-4 bg-white text-primary rounded-xl font-bold hover:bg-blue-50 transition-colors" style="">Live Chat</button>
+<button class="px-8 py-4 border border-white/30 rounded-xl font-bold hover:bg-white/10 transition-colors" style="">Call Hotline</button>
+</div>
+<!-- Decorative element -->
+<div class="absolute -right-20 -bottom-20 w-64 h-64 bg-white/5 rounded-full blur-3xl"></div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full py-12 mt-auto bg-slate-50 border-t border-slate-200/20">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 max-w-[1440px] mx-auto">
+<div class="font-black text-blue-900 mb-4 md:mb-0" style="">CivicDirect</div>
+<div class="flex gap-8 mb-6 md:mb-0">
+<a class="font-inter text-xs tracking-wide uppercase text-slate-500 hover:underline decoration-blue-900/30 transition-opacity opacity-80 hover:opacity-100" href="#" style="">Privacy Policy</a>
+<a class="font-inter text-xs tracking-wide uppercase text-slate-500 hover:underline decoration-blue-900/30 transition-opacity opacity-80 hover:opacity-100" href="#" style="">Terms of Service</a>
+<a class="font-inter text-xs tracking-wide uppercase text-slate-500 hover:underline decoration-blue-900/30 transition-opacity opacity-80 hover:opacity-100" href="#" style="">Accessibility</a>
+<a class="font-inter text-xs tracking-wide uppercase text-slate-500 hover:underline decoration-blue-900/30 transition-opacity opacity-80 hover:opacity-100" href="#" style="">Contact Us</a>
+</div>
+<div class="text-slate-500 font-inter text-xs tracking-wide uppercase opacity-80" style="">
+                © 2024 Government of the Philippines. All Rights Reserved.
+            </div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Executive Desk - Department Head Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#773205",
+                        "secondary-container": "#6df5e1",
+                        "primary-fixed": "#dce1ff",
+                        "on-tertiary-container": "#f39461",
+                        "tertiary": "#4b1c00",
+                        "on-secondary-fixed-variant": "#005048",
+                        "surface-tint": "#4059aa",
+                        "inverse-on-surface": "#edf0ff",
+                        "outline-variant": "#c5c5d3",
+                        "surface-container-highest": "#dce2f7",
+                        "primary-container": "#1e3a8a",
+                        "outline": "#757682",
+                        "surface-dim": "#d3daef",
+                        "on-surface": "#141b2b",
+                        "on-error": "#ffffff",
+                        "on-background": "#141b2b",
+                        "secondary-fixed-dim": "#4fdbc8",
+                        "tertiary-fixed": "#ffdbcb",
+                        "on-secondary-container": "#006f64",
+                        "tertiary-container": "#6e2c00",
+                        "tertiary-fixed-dim": "#ffb691",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#293040",
+                        "surface-container-high": "#e1e8fd",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#006b5f",
+                        "background": "#f9f9ff",
+                        "surface-container": "#e9edff",
+                        "on-tertiary-fixed": "#341100",
+                        "on-surface-variant": "#444651",
+                        "on-primary-container": "#90a8ff",
+                        "surface-variant": "#dce2f7",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#71f8e4",
+                        "surface": "#f9f9ff",
+                        "surface-bright": "#f9f9ff",
+                        "inverse-primary": "#b6c4ff",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "primary": "#00236f",
+                        "on-primary-fixed-variant": "#264191",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#00164e",
+                        "on-secondary-fixed": "#00201c",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f1f3ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9ff;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface">
+<div class="relative flex min-h-screen w-full flex-col bg-background overflow-x-hidden">
+<header class="sticky top-0 z-50 flex items-center bg-surface/80 backdrop-blur-xl px-4 py-4 justify-between border-b border-outline-variant/20">
+<div class="flex items-center gap-3">
+<div class="text-on-surface" data-icon="List">
+<span class="material-symbols-outlined" style="">list</span>
+</div>
+<h1 class="text-on-surface text-xl font-bold tracking-tight" style="">Executive Desk</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="size-10 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container-high transition-colors" style="">
+<div data-icon="Bell">
+<span class="material-symbols-outlined" style="">doorbell</span>
+</div>
+</button>
+<div class="size-10 rounded-full bg-surface-container-highest border border-outline-variant/30 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="portrait of a senior government official in a professional suit, clean studio lighting, high contrast" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmc5xtQSVD9vfVns1WMS65dZFdhqFWcOwo7fS_TvLs7kg78lN1htr9sNfU5K84mXLxHbJjI9LQKvikLBIxIQKUaRUknVCqmV0Ue6y43fu7kJ5YTagoumCuSovu3zyeIv89W0O4sARdo-9xzjQuDLnM712asDtBsHyFSKxGuK9CN2rwOS5qJ3JdwNBGzfLdSzvrkIUht461w8wH1yXBB1y63s3D2gah5ftTnxBiBSnLNW4j63iERmlvHWQfnKP3FI2JK5faW2CFNo4" style="">
+</div>
+</div>
+</header>
+<main class="flex-1 pb-24">
+<section class="grid grid-cols-2 gap-4 p-4">
+<div class="flex flex-col gap-1 rounded-xl p-5 bg-surface-container-low">
+<p class="text-on-surface-variant text-xs font-bold uppercase tracking-widest" style="">Pending Approvals</p>
+<p class="text-on-surface text-3xl font-bold" style="">12</p>
+<div class="mt-2 h-1 w-8 bg-primary rounded-full"></div>
+</div>
+<div class="flex flex-col gap-1 rounded-xl p-5 bg-surface-container-low">
+<p class="text-on-surface-variant text-xs font-bold uppercase tracking-widest" style="">Approved Today</p>
+<p class="text-on-surface text-3xl font-bold" style="">8</p>
+<div class="mt-2 h-1 w-8 bg-secondary rounded-full"></div>
+</div>
+</section>
+<section class="px-4 py-2">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-on-surface text-lg font-bold tracking-tight" style="">Awaiting Legal Approval</h2>
+<span class="text-primary text-sm font-medium" style="">View All</span>
+</div>
+<div class="space-y-4">
+<div class="group relative flex flex-col gap-4 rounded-xl p-4 bg-surface-container-lowest border border-outline-variant/10 shadow-sm transition-all hover:shadow-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="relative size-12 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant/20">
+<img class="w-full h-full object-cover" data-alt="professional woman headshot with warm neutral background, corporate style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6ZXebKS7BdIJYMKvtdqrb2QSNhHfOAhBoST7qZHxOY59BQ9YzW9BuO0lIAloKQjp4kLGdhOXe65IGB52cxgQcc0-eBjJi-FwwWAh1WfsMa6vQP3yw6vLjSw_Mfi7BnMrmVkXJz5zrTWzj9Y96Ymb-Zlne_Ekv5Tfioezqfw14RWed4vFApNopApLOI9JHdEhUWnT82ce2eariqrKP-5yhQpubFEzhj8_xgKRatYOuOZJv53JO-mXznyxV6OMrnHw68IMLAmjAF-U" style="">
+</div>
+<div>
+<p class="text-on-surface text-base font-bold" style="">Rancel Cuervo</p>
+<p class="text-on-surface-variant text-sm" style="">Business Permit Renewal</p>
+</div>
+</div>
+<button class="h-9 px-5 rounded-lg bg-surface-container-high text-on-primary-fixed-variant text-sm font-bold transition-colors hover:bg-surface-container-highest" style="">
+                                Review
+                            </button>
+</div>
+</div>
+<div class="flex flex-col gap-0 rounded-xl bg-surface-container-lowest border border-outline-variant/30 shadow-md overflow-hidden ring-2 ring-primary/10">
+<div class="p-4 bg-surface-container-low/50 flex items-center justify-between border-b border-outline-variant/20">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-full bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="professional male headshot with natural lighting, corporate profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAutpcP5j6DZy0Jx2FceouZhelHTNal0UiVXkpiqM-_ztPju6wqeM4uPMbQ_V1gw492H-Qfad6u0nBAIxJEfTQ4PDMsQ086TGRU08u0OwWHWu49ElLBa5g6YxCzvF1oP2XGH-OuBvatUEDoTLWPl256yDhXUbhoJEpWQUrjTMVhDVECEDLYHievXobDpQg61EdGiOzpohh91nUCRBMpcwSrzsRkz1mGwxodDXk-kHsl0ynYGxx-ITxjGF3tTTIeaTAt0nWGwpAaVS4" style="">
+</div>
+<div>
+<p class="text-on-surface text-base font-bold" style="">Perfecto Gardoce</p>
+<p class="text-on-surface-variant text-sm" style="">Land Title Certification</p>
+</div>
+</div>
+<div class="text-primary" data-icon="Check_Circle">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">check_circle</span>
+</div>
+</div>
+<div class="p-5 space-y-6">
+<div class="space-y-3">
+<h3 class="text-on-surface-variant text-xs font-bold uppercase tracking-widest" style="">Legal Approval Review</h3>
+<div class="relative rounded-lg bg-surface-container-high border border-outline-variant/30 p-4 min-h-[180px] flex flex-col items-center justify-center gap-3 overflow-hidden">
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<div class="w-full h-full bg-[radial-gradient(#00236f_1px,transparent_1px)] [background-size:20px_20px]"></div>
+</div>
+<div class="text-outline" data-icon="Description">
+<span class="material-symbols-outlined" style="font-size: 48px;">description</span>
+</div>
+<p class="text-on-surface-variant text-sm font-medium" style="">Final_Legal_Affidavit_V4.pdf</p>
+<button class="text-primary text-xs font-bold flex items-center gap-1" style="">
+<span class="material-symbols-outlined text-sm" style="">visibility</span> Preview Document
+                                    </button>
+</div>
+</div>
+<button class="w-full h-12 flex items-center justify-center gap-2 rounded-lg bg-secondary text-on-secondary text-sm font-bold shadow-lg shadow-secondary/20" style="">
+<span class="material-symbols-outlined" style="">draw</span>
+                                Apply E-Signature
+                            </button>
+<div class="grid grid-cols-2 gap-3 pt-2">
+<button class="h-12 rounded-lg border-2 border-error/20 text-error text-sm font-bold flex items-center justify-center gap-2 transition-all hover:bg-error/5" style="">
+                                    Return for Revision
+                                </button>
+<button class="h-12 rounded-lg bg-primary text-on-primary text-sm font-bold shadow-lg shadow-primary/20 flex items-center justify-center gap-2" style="">
+                                    Final Approve
+                                </button>
+</div>
+</div>
+</div>
+<div class="group relative flex flex-col gap-4 rounded-xl p-4 bg-surface-container-lowest border border-outline-variant/10 shadow-sm transition-all hover:shadow-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="relative size-12 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant/20">
+<img class="w-full h-full object-cover" data-alt="professional headshot of an entrepreneur with bright studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCw_qqw4nP8ElWy0t96KpADKwlCNVPhsT33fAoSuc3AqMnH-EfgVL2Ui5hNNaPud_d2A2NHPXT1XnaTO3wpF-ElMqvTaqZLhFCVqsUcBTlhhkVUdCAsZZ4dSl60B7sFfYBWzzntBzhGTHucwawy1ngxXOHm9M5SYqUT5w-NX6o6szGja8l20cNqzwRFy8xdWppaRSqUfr476PIJ0jxWbDXxu_bt1SmEUwBM8jo_iwNQSScsZiU00xCdLWRNXqKPw2TWPqkuAnV9TeE" style="">
+</div>
+<div>
+<p class="text-on-surface text-base font-bold" style="">Marclean Forteza</p>
+<p class="text-on-surface-variant text-sm" style="">Export License Application</p>
+</div>
+</div>
+<button class="h-9 px-5 rounded-lg bg-surface-container-high text-on-primary-fixed-variant text-sm font-bold transition-colors hover:bg-surface-container-highest" style="">
+                                Review
+                            </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 z-50 flex items-end justify-around border-t border-outline-variant/20 bg-surface/90 backdrop-blur-xl px-2 pb-6 pt-3">
+<a class="flex flex-col items-center gap-1 text-primary" href="#" style="">
+<div class="flex h-8 items-center justify-center" data-icon="Gauge">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">scale</span>
+</div>
+<p class="text-[10px] font-bold uppercase tracking-wider" style="">Overview</p>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant/60" href="#" style="">
+<div class="flex h-8 items-center justify-center" data-icon="List">
+<span class="material-symbols-outlined" style="">list</span>
+</div>
+<p class="text-[10px] font-bold uppercase tracking-wider" style="">Queue</p>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant/60" href="#" style="">
+<div class="flex h-8 items-center justify-center" data-icon="Exam">
+<span class="material-symbols-outlined" style="">quiz</span>
+</div>
+<p class="text-[10px] font-bold uppercase tracking-wider" style="">Reports</p>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant/60" href="#" style="">
+<div class="flex h-8 items-center justify-center" data-icon="Gear">
+<span class="material-symbols-outlined" style="">search_gear</span>
+</div>
+<p class="text-[10px] font-bold uppercase tracking-wider" style="">Settings</p>
+</a>
+</nav>
+</div>
+</body></html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Document Upload - CitizenCentral</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#1e293b",
+                        "surface-bright": "#1e293b",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "on-surface-variant": "#94a3b8",
+                        "secondary-fixed-dim": "#4fdbc8",
+                        "secondary": "#2dd4bf",
+                        "on-tertiary-fixed": "#341100",
+                        "on-secondary-container": "#ccfbf1",
+                        "error": "#f87171",
+                        "inverse-on-surface": "#0f172a",
+                        "primary": "#3b82f6",
+                        "surface-container": "#0f172a",
+                        "tertiary": "#f39461",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#fecaca",
+                        "on-primary-fixed-variant": "#264191",
+                        "on-primary-fixed": "#00164e",
+                        "background": "#0b1326",
+                        "tertiary-fixed-dim": "#ffb691",
+                        "surface-container-highest": "#334155",
+                        "surface": "#0b1326",
+                        "surface-variant": "#1e293b",
+                        "on-tertiary-fixed-variant": "#773205",
+                        "on-secondary-fixed": "#00201c",
+                        "primary-container": "#1e3a8a",
+                        "inverse-primary": "#b6c4ff",
+                        "surface-tint": "#3b82f6",
+                        "on-secondary": "#000000",
+                        "error-container": "#7f1d1d",
+                        "secondary-fixed": "#71f8e4",
+                        "surface-container-low": "#020617",
+                        "secondary-container": "#006b5f",
+                        "on-background": "#f1f5f9",
+                        "tertiary-container": "#6e2c00",
+                        "surface-container-lowest": "#0b1222",
+                        "on-surface": "#f1f5f9",
+                        "outline": "#475569",
+                        "on-secondary-fixed-variant": "#005048",
+                        "outline-variant": "#334155",
+                        "on-primary-container": "#dbeafe",
+                        "on-tertiary-container": "#ffdbcb",
+                        "on-error": "#000000",
+                        "tertiary-fixed": "#ffdbcb",
+                        "on-tertiary": "#000000",
+                        "inverse-surface": "#f1f5f9",
+                        "primary-fixed": "#dbeafe",
+                        "surface-dim": "#0b1326"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- TopAppBar from COMPONENTS_15 -->
+<header class="bg-slate-950/70 backdrop-blur-md fixed top-0 w-full z-50 border-b border-white/5 shadow-[0_8px_32px_0_rgba(11,19,38,0.8)] flex justify-between items-center px-6 h-16 w-full">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-blue-400" data-icon="account_balance">account_balance</span>
+<span class="text-blue-100 font-black tracking-tighter text-xl uppercase">CitizenCentral</span>
+</div>
+<div class="h-10 w-10 rounded-full overflow-hidden bg-surface-container-high ring-2 ring-primary/10 active:scale-95 duration-200">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA48yDu0_fWJXLlnyecleB0K4aZAb7xJyzo_P0aOQh2Y1XqUPPCnVou_KjXEB_sMBf6MQEaj_w-ODGLk_92I35VwzhdqCZADuaeDFjcQHJEf0aMF0OLqMXPJmUo6Bo3Y4z5nJl7ZzXFIhELcSZ_vNy1s7kHloU7lU9yQjRuOvU3qIsWCJ160WXm0left08mK9c6zWwS7W8kj1Ts8QpLV6iIJx84TREaVkL6zNe5P2IxDdc3j2n53B9NZUIbdpTlOi1BcIH50LtdXSM"/>
+</div>
+</header>
+<main class="max-w-xl mx-auto px-6 pt-24 space-y-10">
+<!-- Editorial Header -->
+<section>
+<span class="text-[11px] font-medium tracking-widest uppercase text-on-surface-variant block mb-2">Application Portal</span>
+<h1 class="text-[2.5rem] font-bold leading-none tracking-tight text-on-surface">Document <br/>Upload</h1>
+<p class="mt-4 text-on-surface-variant body-lg leading-relaxed">Please ensure all documents are clear and legible. Accepted formats: PDF, JPG, PNG (Max 10MB).</p>
+</section>
+<!-- Requirements Checklist -->
+<section class="bg-surface-container-low rounded-xl p-6">
+<h2 class="text-label-sm font-bold uppercase tracking-wider text-primary mb-4">Required Documents</h2>
+<div class="space-y-4">
+<div class="flex items-center gap-4 bg-surface-container-lowest p-4 rounded-full shadow-sm">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-on-surface font-medium">PSA Birth Certificate</span>
+</div>
+<div class="flex items-center gap-4 bg-surface-container-lowest p-4 rounded-full shadow-sm">
+<span class="material-symbols-outlined text-outline" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+<span class="text-on-surface font-medium">Valid Government ID</span>
+</div>
+</div>
+</section>
+<!-- Drag & Drop Area -->
+<section>
+<div class="relative group cursor-pointer border-2 border-dashed border-outline-variant hover:border-primary transition-colors bg-surface-container-lowest rounded-xl p-10 flex flex-col items-center justify-center text-center">
+<div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="upload_file">upload_file</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface">Tap to upload files</h3>
+<p class="text-sm text-on-surface-variant mt-1">or drag and drop here</p>
+<input aria-label="Upload documents" class="absolute inset-0 opacity-0 cursor-pointer" type="file"/>
+</div>
+</section>
+<!-- Uploaded Files List -->
+<section class="space-y-4">
+<h2 class="text-label-sm font-bold uppercase tracking-wider text-on-surface-variant px-1">Current Uploads (1)</h2>
+<!-- File Item -->
+<div class="bg-surface-container-lowest p-3 rounded-xl flex items-center gap-4 group hover:bg-surface-container transition-colors">
+<div class="w-16 h-16 rounded-lg overflow-hidden bg-surface-container-high flex-shrink-0">
+<img alt="Document Thumbnail" class="w-full h-full object-cover opacity-70" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2bPfHxKuMsNuriNT-ggT2TCzS52z4mu8URsdVvT2A3Yz9HcMqZyub6O7td_Qtw96X4GQBtN7TdzKhy9FSMW5buX7zQhf4cNTBIQ1cup1F7vh_sLArznnY7YCNbngmxmgIRsbsmmMqft0LkO9xfuem_j3wW-GIJcjm3OHp6nh4-Zg5QjcaUkORk7FTpxpjC5FOlYaAw3Of1s37Ns_q9nqW6LE1nFGjh86P_Lls8LIBtr8pQ2XT_O6DZ-k-pcFySXgh6V-1jlRULGw"/>
+</div>
+<div class="flex-grow min-w-0">
+<p class="font-bold text-on-surface truncate">birth_certificate_final.jpg</p>
+<p class="text-xs text-on-surface-variant">2.4 MB • Completed</p>
+</div>
+<button class="w-10 h-10 flex items-center justify-center text-error hover:bg-error-container/20 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</section>
+<!-- Submission Actions -->
+<section class="pt-6">
+<button class="w-full bg-primary-container text-on-primary-container py-5 rounded-full font-bold text-lg shadow-xl shadow-primary/20 active:scale-[0.98] transition-all">
+                Submit Application
+            </button>
+<p class="text-center text-xs text-on-surface-variant mt-6 px-4">
+                By submitting, you agree to the <span class="underline text-primary">Data Privacy Act of 2012</span> and certify that all information is true and correct.
+            </p>
+</section>
+</main>
+<!-- BottomNavBar from COMPONENTS_15 -->
+<nav class="bg-[#0b1326]/80 backdrop-blur-2xl fixed bottom-0 w-full z-50 pb-safe border-t border-white/10 shadow-[0_-4px_24px_rgba(0,0,0,0.4)] flex justify-around items-center w-full h-20 px-2">
+<a class="flex flex-col items-center justify-center text-slate-500 px-4 py-1.5 hover:text-teal-400 transition-all" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-widest">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#1e3a8a] text-blue-100 rounded-xl px-4 py-1.5 transition-all" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="account_balance_wallet" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-widest">Services</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 px-4 py-1.5 hover:text-teal-400 transition-all" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="folder_open">folder_open</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-widest">Files</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 px-4 py-1.5 hover:text-teal-400 transition-all" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-widest">Profile</span>
+</a>
+</nav>
+</body></html>

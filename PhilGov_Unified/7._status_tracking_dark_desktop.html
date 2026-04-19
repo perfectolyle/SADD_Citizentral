@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Application Status | GovPH CivicDirect</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for dark UI */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0c14; }
+        ::-webkit-scrollbar-thumb { background: #293040; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3d4659; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-primary": "#00236f",
+                      "surface": "#0a0c14",
+                      "primary-container": "#264191",
+                      "tertiary-fixed": "#ffdbcb",
+                      "on-tertiary-fixed-variant": "#773205",
+                      "on-secondary-fixed": "#00201c",
+                      "on-background": "#edf0ff",
+                      "inverse-on-surface": "#141b2b",
+                      "surface-container-high": "#293040",
+                      "primary-fixed": "#dce1ff",
+                      "on-secondary-fixed-variant": "#005048",
+                      "on-primary-fixed": "#00164e",
+                      "tertiary": "#ffb691",
+                      "surface-container": "#1d2332",
+                      "outline-variant": "#444651",
+                      "on-tertiary-container": "#ffdbcb",
+                      "tertiary-container": "#773205",
+                      "primary-fixed-dim": "#b6c4ff",
+                      "surface-container-highest": "#333b4d",
+                      "surface-bright": "#333b4d",
+                      "on-primary-container": "#dce1ff",
+                      "on-primary": "#00236f",
+                      "secondary-fixed": "#71f8e4",
+                      "background": "#0a0c14",
+                      "surface-container-low": "#141b2b",
+                      "outline": "#8e909d",
+                      "secondary-container": "#005048",
+                      "primary": "#b6c4ff",
+                      "on-primary-fixed-variant": "#dce1ff",
+                      "surface-variant": "#444651",
+                      "error": "#ffb4ab",
+                      "surface-dim": "#0a0c14",
+                      "secondary": "#4fdbc8",
+                      "on-tertiary": "#4b1c00",
+                      "on-surface": "#edf0ff",
+                      "inverse-surface": "#edf0ff",
+                      "error-container": "#93000a",
+                      "tertiary-fixed-dim": "#ffb691",
+                      "surface-container-lowest": "#06080e",
+                      "on-tertiary-fixed": "#341100",
+                      "on-secondary-container": "#71f8e4",
+                      "on-error-container": "#ffdad6",
+                      "on-error": "#690005",
+                      "on-surface-variant": "#c5c5d3",
+                      "surface-tint": "#b6c4ff",
+                      "secondary-fixed-dim": "#4fdbc8",
+                      "on-secondary": "#003731"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              }
+            },
+          }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface-container-lowest/80 backdrop-blur-xl border-b border-outline-variant/20 h-20">
+<div class="flex justify-between items-center px-8 h-full max-w-[1440px] mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-primary">GovPH CivicDirect</span>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="font-inter tracking-tight headline-md text-on-surface-variant hover:text-primary transition-colors" href="#">Home</a>
+<a class="font-inter tracking-tight headline-md text-primary border-b-2 border-primary pb-1" href="#">Services</a>
+<a class="font-inter tracking-tight headline-md text-on-surface-variant hover:text-primary transition-colors" href="#">News</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative w-64">
+<input class="w-full bg-surface-container-high border-none rounded-xl px-4 py-2 text-sm text-on-surface focus:ring-2 focus:ring-primary placeholder:text-outline" placeholder="Search services..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-2 text-outline text-lg">search</span>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant scale-95 active:scale-90 transition-transform">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant scale-95 active:scale-90 transition-transform">help_outline</button>
+<img class="w-10 h-10 rounded-full object-cover border border-outline-variant/30" data-alt="professional portrait of a person in a white business shirt against a soft neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAe74nuPeUbvjRjSHNVvKCjrHB-rWGQzW_C-_rCz2Ih4AzOP2s3Oze3AgJE4zJ_eYfhtP9t7RDDREZrI3tKY5-Z_ecvSGYL5mRPxaYdsurtjcqmPUtaw77su3lPRBcBhD7DHfhE--LQHczRsk7MmydJg0hyQb9AwYZ8wHwEQbQbem8NliEzwEOtbOWKzyoiknkzF0BxGf27ihc_vKBMiKBNlism9UMhip9rp0qbZU8QGXJ4o_4QUotBwOxp7KSEo1lt0q5UpGblho4"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-20 h-[calc(100vh-5rem)] w-64 bg-surface-container-low flex flex-col p-4 gap-2 border-r border-outline-variant/20">
+<div class="mb-6 px-4 py-2">
+<h3 class="font-inter text-sm font-bold text-primary uppercase tracking-widest">Service Portal</h3>
+<p class="text-xs text-on-surface-variant/60">Verified Citizen</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-all font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+        </a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container/30 text-primary border-l-4 border-primary font-inter text-sm font-medium translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">account_balance</span> Services
+        </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-all font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined">mail</span> Inbox
+        </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-all font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined">description</span> Documents
+        </a>
+</nav>
+<button class="mt-4 mx-2 bg-primary text-on-primary py-3 rounded-xl font-bold text-sm tracking-tight hover:opacity-90 transition-opacity">
+        New Application
+    </button>
+<div class="mt-auto flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-all font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+        </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-all font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined">contact_support</span> Help Center
+        </a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-64 pt-28 pb-12 px-12 min-h-screen">
+<!-- Header Section -->
+<div class="max-w-6xl mx-auto mb-10">
+<div class="flex items-center gap-2 text-on-surface-variant mb-4">
+<span class="text-xs font-bold uppercase tracking-widest opacity-60">Services</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-xs font-bold uppercase tracking-widest opacity-60">Business Permits</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-xs font-bold uppercase tracking-widest text-primary">APP-2024-88912</span>
+</div>
+<h1 class="text-5xl font-extrabold tracking-tighter text-on-surface mb-2">Application Status</h1>
+<p class="text-on-surface-variant body-lg max-w-2xl">View the real-time progress of your Business Permit Renewal. Your application is currently being evaluated by the Department of Trade and Industry.</p>
+</div>
+<!-- Progress Stepper -->
+<div class="max-w-6xl mx-auto mb-12 bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/10">
+<div class="flex justify-between items-start relative">
+<!-- Connector Lines -->
+<div class="absolute top-6 left-0 w-full h-[2px] bg-surface-container-highest z-0">
+<div class="h-full bg-secondary w-2/3"></div>
+</div>
+<!-- Step 1 -->
+<div class="relative z-10 flex flex-col items-center text-center w-1/4">
+<div class="w-12 h-12 rounded-full bg-secondary text-on-secondary flex items-center justify-center mb-3">
+<span class="material-symbols-outlined">check</span>
+</div>
+<span class="font-bold text-sm tracking-tight text-on-surface">Submitted</span>
+<span class="text-[10px] uppercase font-bold text-on-surface-variant opacity-60 mt-1">Oct 12, 2024</span>
+</div>
+<!-- Step 2 -->
+<div class="relative z-10 flex flex-col items-center text-center w-1/4">
+<div class="w-12 h-12 rounded-full bg-secondary text-on-secondary flex items-center justify-center mb-3">
+<span class="material-symbols-outlined">check</span>
+</div>
+<span class="font-bold text-sm tracking-tight text-on-surface">Verification</span>
+<span class="text-[10px] uppercase font-bold text-on-surface-variant opacity-60 mt-1">Oct 14, 2024</span>
+</div>
+<!-- Step 3 (Active) -->
+<div class="relative z-10 flex flex-col items-center text-center w-1/4">
+<div class="w-12 h-12 rounded-full bg-surface-container-lowest border-4 border-secondary text-secondary flex items-center justify-center mb-3">
+<span class="font-bold text-lg">3</span>
+</div>
+<span class="font-bold text-sm tracking-tight text-primary">Processing</span>
+<span class="text-[10px] uppercase font-bold text-secondary mt-1">In Progress</span>
+</div>
+<!-- Step 4 -->
+<div class="relative z-10 flex flex-col items-center text-center w-1/4">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest text-outline flex items-center justify-center mb-3">
+<span class="font-bold text-lg">4</span>
+</div>
+<span class="font-bold text-sm tracking-tight text-outline">Issuance</span>
+<span class="text-[10px] uppercase font-bold text-on-surface-variant opacity-30 mt-1">Pending</span>
+</div>
+</div>
+</div>
+<div class="max-w-6xl mx-auto grid grid-cols-12 gap-8">
+<!-- Left Column: Details and Review -->
+<div class="col-span-8 space-y-8">
+<!-- Submission Details -->
+<section class="bg-surface-container-lowest rounded-xl p-8 overflow-hidden border border-outline-variant/10">
+<h2 class="text-xl font-bold tracking-tight text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined">info</span> Submission Details
+                </h2>
+<div class="grid grid-cols-2 gap-y-6 gap-x-12">
+<div>
+<label class="text-[10px] uppercase font-black tracking-widest text-on-surface-variant opacity-60">Application Type</label>
+<p class="font-medium text-on-surface">Major Business Permit Renewal</p>
+</div>
+<div>
+<label class="text-[10px] uppercase font-black tracking-widest text-on-surface-variant opacity-60">Filing Reference</label>
+<p class="font-medium text-on-surface">BP-REF-2024-X99</p>
+</div>
+<div>
+<label class="text-[10px] uppercase font-black tracking-widest text-on-surface-variant opacity-60">Organization Name</label>
+<p class="font-medium text-on-surface">TechSol Manila Solutions Inc.</p>
+</div>
+<div>
+<label class="text-[10px] uppercase font-black tracking-widest text-on-surface-variant opacity-60">Tax Identification Number</label>
+<p class="font-medium text-on-surface">001-234-567-000</p>
+</div>
+</div>
+</section>
+<!-- Attachments List -->
+<section class="bg-surface-container-low rounded-xl p-8 border border-outline-variant/10">
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-xl font-bold tracking-tight text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">attach_file</span> Attachments
+                    </h2>
+<span class="px-3 py-1 bg-primary-container text-on-primary-container text-[10px] font-bold rounded-full">4 FILES UPLOADED</span>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-error-container text-error rounded flex items-center justify-center">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Article_of_Incorporation_2024.pdf</p>
+<p class="text-xs text-on-surface-variant">2.4 MB • Verified</p>
+</div>
+</div>
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors">visibility</button>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-primary-container text-on-primary-container rounded flex items-center justify-center">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Mayor_Permit_2023_Final.pdf</p>
+<p class="text-xs text-on-surface-variant">1.1 MB • Verified</p>
+</div>
+</div>
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors">visibility</button>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-secondary-container text-on-secondary-container rounded flex items-center justify-center">
+<span class="material-symbols-outlined">image</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Office_Location_Map.png</p>
+<p class="text-xs text-on-surface-variant">800 KB • Verified</p>
+</div>
+</div>
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors">visibility</button>
+</div>
+</div>
+</section>
+<!-- Reviewer Remarks -->
+<section class="bg-surface-container-highest rounded-xl p-8 border-l-8 border-primary">
+<h2 class="text-xl font-bold tracking-tight text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined">forum</span> Reviewer Remarks
+                </h2>
+<div class="flex gap-4 items-start mb-4">
+<img class="w-12 h-12 rounded-full object-cover border border-outline-variant/30" data-alt="professional headshot of a middle-aged male government official in formal attire" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0-ozrSu6rCH059cAsL_m5SLkDSsGxgITKVBW0aPMCZfDw3fwFQIXwuGlbISvHwOiRb1tTnPX490u2Ld3e9PIypUqcIAd5j6W-bXC-gjDCmqcCAfKI3OqpnAIbRmZwW1LNtb1aTTclbn2zy2hOWF6zxMN2QFbEKzMqUbpR3L0KbK84ENyTmPLIS6PFC59mGWXLdLW7T3tYKOanJkQjZwAWS9QlT04Q08xd1E0zCeVywXYkZz6RJ-jzr0sps1d3Hc9KjsG549fWarE"/>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-2">
+<p class="text-sm font-bold text-on-surface">Director Eduardo Santos</p>
+<span class="text-[10px] font-bold text-on-surface-variant opacity-60">OCT 15, 2024</span>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed italic bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/10">
+                            "The documents provided are complete. We are currently verifying the zoning clearance with the local municipal office. Expect an update within 48 hours. Please ensure your physical office is ready for a potential spot inspection."
+                        </p>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Support Sidebar -->
+<div class="col-span-4 space-y-6">
+<!-- Support Sidebar -->
+<div class="bg-primary-container text-on-primary-container rounded-xl p-8 overflow-hidden relative border border-primary/20">
+<div class="relative z-10">
+<h3 class="text-2xl font-bold tracking-tight mb-4">Need Help?</h3>
+<p class="text-sm opacity-80 mb-6 leading-relaxed">Our civic architect team is available 24/7 to guide you through any regulatory bottlenecks.</p>
+<div class="space-y-4">
+<button class="w-full bg-primary text-on-primary py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-all">
+<span class="material-symbols-outlined">chat_bubble</span> Live Support
+                        </button>
+<button class="w-full border border-on-primary-container border-opacity-30 text-on-primary-container py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 hover:bg-on-primary-container/10 transition-all">
+<span class="material-symbols-outlined">call</span> Schedule Call
+                        </button>
+</div>
+</div>
+<!-- Abstract Background Shape -->
+<div class="absolute -bottom-10 -right-10 w-40 h-40 bg-primary opacity-20 rounded-full blur-3xl"></div>
+</div>
+<div class="bg-surface-container rounded-xl p-8 border border-outline-variant/10">
+<h4 class="text-[10px] uppercase font-black tracking-widest text-primary mb-6">Frequently Asked Questions</h4>
+<div class="space-y-4">
+<a class="block text-sm font-bold text-on-surface hover:text-primary transition-colors" href="#">How long does processing take?</a>
+<div class="h-px bg-outline-variant opacity-20"></div>
+<a class="block text-sm font-bold text-on-surface hover:text-primary transition-colors" href="#">What happens if my application is rejected?</a>
+<div class="h-px bg-outline-variant opacity-20"></div>
+<a class="block text-sm font-bold text-on-surface hover:text-primary transition-colors" href="#">How to update submitted documents?</a>
+<div class="h-px bg-outline-variant opacity-20"></div>
+<a class="block text-sm font-bold text-on-surface hover:text-primary transition-colors" href="#">View processing fee receipt</a>
+</div>
+</div>
+<div class="rounded-xl overflow-hidden shadow-sm h-48 relative group border border-outline-variant/10">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 opacity-60" data-alt="interior of a modern, clean government service center with minimalist design and warm wood accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVyksgh2YWj1g4VS4s0hPKsw6X0p_AD_lxQd5kR-_twdIthX5zzHFFS2bIM5aPnv1B4OeQRdscoG2gnI4PI3vkMKcwC2_snmfg2x5GN04q0f2Dg3GuN9KfY0jLhzxQqcy-tiV6giNh3pHY6LU4UQIFAE87LhljhE9x9ci04jGuL9tFVJTsfYUgtRQHHNsY-ayOuFyKPhkXBZ4daN3N3tVUviNBHR1Sa5TuCEZl__zmm7jINCWthnknhCYcArH6cYjLYPTyUFK-lqg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/90 to-transparent flex flex-col justify-end p-6">
+<p class="text-primary text-xs font-bold uppercase tracking-widest mb-1">Local Office</p>
+<p class="text-on-surface font-bold text-sm">Manila City Hall - Bureau of Licensing</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 mt-auto bg-surface-container-lowest border-t border-outline-variant/20">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 max-w-[1440px] mx-auto gap-8 md:gap-0">
+<div class="flex flex-col items-center md:items-start">
+<span class="font-black text-primary text-lg">GovPH CivicDirect</span>
+<p class="font-inter text-xs tracking-wide text-on-surface-variant opacity-60 mt-2">© 2024 Government of the Philippines. All Rights Reserved.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-inter text-xs tracking-wide uppercase text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-inter text-xs tracking-wide uppercase text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-inter text-xs tracking-wide uppercase text-on-surface-variant hover:text-primary transition-colors" href="#">Accessibility</a>
+<a class="font-inter text-xs tracking-wide uppercase text-on-surface-variant hover:text-primary transition-colors" href="#">Contact Us</a>
+</div>
+</div>
+</footer>
+</body></html>

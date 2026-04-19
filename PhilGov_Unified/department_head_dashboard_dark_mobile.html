@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Executive Review Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#c5c5d3",
+                    "surface-container-highest": "#2d3449",
+                    "on-primary-container": "#90a8ff",
+                    "secondary-fixed-dim": "#4fdbc8",
+                    "primary-fixed": "#dce1ff",
+                    "surface-container-low": "#131b2e",
+                    "on-secondary-fixed-variant": "#005048",
+                    "on-background": "#dae2fd",
+                    "surface": "#0b1326",
+                    "error": "#ffb4ab",
+                    "primary-fixed-dim": "#b6c4ff",
+                    "on-error": "#690005",
+                    "surface-tint": "#b6c4ff",
+                    "surface-container": "#171f33",
+                    "on-secondary-fixed": "#00201c",
+                    "secondary-container": "#04b4a2",
+                    "tertiary-fixed-dim": "#ffb691",
+                    "error-container": "#93000a",
+                    "tertiary-fixed": "#ffdbcb",
+                    "on-secondary": "#003731",
+                    "secondary-fixed": "#71f8e4",
+                    "tertiary-container": "#6e2c00",
+                    "tertiary": "#ffb691",
+                    "on-surface": "#dae2fd",
+                    "on-primary": "#05297a",
+                    "background": "#0b1326",
+                    "on-tertiary-fixed": "#341100",
+                    "inverse-surface": "#dae2fd",
+                    "primary-container": "#1e3a8a",
+                    "surface-variant": "#2d3449",
+                    "on-secondary-container": "#003f38",
+                    "on-primary-fixed-variant": "#264191",
+                    "secondary": "#4fdbc8",
+                    "inverse-on-surface": "#283044",
+                    "on-tertiary": "#552000",
+                    "on-primary-fixed": "#00164e",
+                    "inverse-primary": "#4059aa",
+                    "surface-container-lowest": "#060e20",
+                    "surface-container-high": "#222a3d",
+                    "surface-dim": "#0b1326",
+                    "primary": "#b6c4ff",
+                    "outline-variant": "#444651",
+                    "surface-bright": "#31394d",
+                    "on-tertiary-container": "#f39461",
+                    "outline": "#8f909d",
+                    "on-tertiary-fixed-variant": "#773205",
+                    "on-error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #0b1326; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .text-gradient-primary {
+            background: linear-gradient(135deg, #b6c4ff 0%, #1e3a8a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-[#0b1326]/70 backdrop-blur-3xl z-50 sticky top-0 docked full-width border-b border-[#444651]/20 shadow-[0_10px_30px_-15px_rgba(0,0,0,0.5)] flex justify-between items-center w-full px-6 py-4">
+<div class="flex items-center gap-4">
+<button class="hover:bg-[#31394d]/50 transition-all active:scale-95 duration-200 p-2 rounded-full">
+<span class="material-symbols-outlined text-[#b6c4ff]">menu</span>
+</button>
+<h1 class="font-['Inter'] font-semibold tracking-tight text-lg text-[#b6c4ff]">Executive Review</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="hover:bg-[#31394d]/50 transition-all active:scale-95 duration-200 p-2 rounded-full">
+<span class="material-symbols-outlined text-[#b6c4ff]">notifications</span>
+</button>
+</div>
+</header>
+<main class="px-5 pt-8 space-y-8">
+<!-- Executive Stats Bento Grid -->
+<section class="grid grid-cols-2 gap-4">
+<!-- Stat Card 1 -->
+<div class="bg-surface-container-high rounded-xl p-5 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-3 opacity-10">
+<span class="material-symbols-outlined text-6xl">pending_actions</span>
+</div>
+<p class="text-[10px] font-bold tracking-[0.1em] text-on-surface-variant uppercase mb-1">PENDING APPROVALS</p>
+<h2 class="text-4xl font-black text-secondary mb-3">12</h2>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[65%] rounded-full"></div>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-surface-container-high rounded-xl p-5 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-3 opacity-10">
+<span class="material-symbols-outlined text-6xl">verified_user</span>
+</div>
+<p class="text-[10px] font-bold tracking-[0.1em] text-on-surface-variant uppercase mb-1">APPROVED TODAY</p>
+<h2 class="text-4xl font-black text-primary mb-3">8</h2>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[40%] rounded-full"></div>
+</div>
+</div>
+</section>
+<!-- Approval Queue Section -->
+<section class="space-y-4">
+<div class="flex justify-between items-end px-1">
+<h3 class="text-xl font-bold tracking-tight text-on-surface">Awaiting Legal Approval</h3>
+<a class="text-secondary text-sm font-medium hover:underline" href="#">View All</a>
+</div>
+<!-- Review Cards List -->
+<div class="space-y-4">
+<!-- Maria Santos Card -->
+<div class="bg-surface-container-low rounded-xl p-5 flex items-center justify-between hover:bg-surface-container-high transition-all">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-highest flex-shrink-0">
+<img alt="Maria Santos" class="w-full h-full object-cover" data-alt="professional portrait of a middle-aged woman with dark hair in business attire, clean dark background, studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_i6Ygcg8v3yS0UMWiwaN9kTd76L8j70d3_HSNGxO7mn0A5a13R9r_JS-Ph2ao58pOD2OgivfmzpQcY94ZGNslfLGh4avAYM65BwAhQZ1hreMjgSB09hp7cJcJZKH_xNY0JdTfMNO4S5dZMC9XXZbyc52A7m_TZTUR93CXm2d1sDqh6wGUuFedPmAeth3XnYLKJVWdj99Zn9P9ZkTr3R8_S_p2RnNosBNWccGlgeQbdDa5qBOAa4pERWtZOjRBVzlSPhUKimWAFZs"/>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Maria Santos</h4>
+<p class="text-sm text-on-surface-variant">Business Permit Renewal</p>
+</div>
+</div>
+<button class="bg-surface-bright text-primary px-4 py-2 rounded-lg text-sm font-bold hover:bg-primary hover:text-on-primary transition-all">
+                        Review
+                    </button>
+</div>
+<!-- Ricardo Dela Cruz - Expanded View -->
+<div class="bg-surface-container-high rounded-2xl shadow-2xl overflow-hidden border border-outline-variant/10">
+<div class="p-5 border-b border-outline-variant/10">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-highest flex-shrink-0 ring-2 ring-secondary/30">
+<img alt="Ricardo Dela Cruz" class="w-full h-full object-cover" data-alt="close-up portrait of a professional man, confident expression, soft lighting, professional corporate aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ7pd0ds_8UEaMfb6u0kJRrvq8W_vLkb-Rg50ggEJ1BG-N7_1MU0JXTLYfc3XrBsB3AS9wAX4RS4ViUEZPgPi753CdNPxMDItNiJciuTY3RDsb-8I4O7ASQ-XwOvbYbrxxMuAzyV-p844tgrrn9zsY535HdTJam7G1sXonjw_HSGmGpgr7Mhy_RWrvUVm0ZMuM9uANhXvQJZ8RmkS47c2ot6CcPUFWWdJ66jD2uoxbTEf0cwGmT6i-H778dF9D5Kn4Mp8OCMBFoEs"/>
+</div>
+<div>
+<h4 class="font-bold text-on-surface text-lg">Ricardo Dela Cruz</h4>
+<p class="text-sm text-on-surface-variant">Land Title Certification</p>
+</div>
+<div class="ml-auto">
+<span class="bg-secondary/10 text-secondary text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">Priority</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-4 mb-6 border border-outline-variant/5">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-3">LEGAL APPROVAL REVIEW</p>
+<div class="flex items-center gap-3 p-3 bg-surface-container rounded-lg border border-outline-variant/20 mb-4">
+<div class="bg-error-container/20 p-2 rounded text-error">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-xs font-medium text-on-surface truncate">Final_Legal_Affidavit_V4.pdf</p>
+<p class="text-[10px] text-on-surface-variant">2.4 MB • Updated 2h ago</p>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+<button class="w-full py-3 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/20 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-xl">draw</span>
+                                Apply E-Signature
+                            </button>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<button class="py-3 bg-surface-variant/40 text-on-surface rounded-xl font-semibold text-sm hover:bg-surface-variant transition-colors border border-outline-variant/20">
+                                Return for Revision
+                            </button>
+<button class="py-3 bg-secondary-container text-on-secondary-container rounded-xl font-bold text-sm hover:brightness-110 transition-all">
+                                Final Approve
+                            </button>
+</div>
+</div>
+</div>
+<!-- Elena Ramos Card -->
+<div class="bg-surface-container-low rounded-xl p-5 flex items-center justify-between hover:bg-surface-container-high transition-all">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-highest flex-shrink-0">
+<img alt="Elena Ramos" class="w-full h-full object-cover" data-alt="professional headshot of a woman with a friendly smile, neutral lighting, corporate background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwOVNsu5FJ2FM0aETKHOcNTMEFUk8oDBgltXdMnhmQvDAdbwxkNyGKrHbefYonUi8FenQZ2OVNHloagalg6llfyU0bQgnxdxmWAyfQDfpiEMZDI1czyKoMqA3KYgm2RPQ-UJy2OTKH6OFIQhCW_2Czn89yxeRSj-sZinuaONnhiIWYIX8t9w6GLglGWuIi-pR8TPc1CUXb2YVHBKDyE4Cdjjnp-T1H6LUbNQrJ25cJEpiQjYcNt5bzwzIckAU9eh-KsrqE1P13CM4"/>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Elena Ramos</h4>
+<p class="text-sm text-on-surface-variant">Export License Application</p>
+</div>
+</div>
+<button class="bg-surface-bright text-primary px-4 py-2 rounded-lg text-sm font-bold hover:bg-primary hover:text-on-primary transition-all">
+                        Review
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-[#0b1326]/80 backdrop-blur-2xl border-t border-[#444651]/10 shadow-[0_-20px_40px_-15px_rgba(0,0,0,0.3)] rounded-t-xl">
+<!-- Overview (Active) -->
+<a class="flex flex-col items-center justify-center text-[#4fdbc8] bg-[#04b4a2]/10 rounded-xl p-2 min-w-[72px] transition-all active:translate-y-0.5 duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[11px] font-medium tracking-wide uppercase mt-1">Overview</span>
+</a>
+<!-- Queue -->
+<a class="flex flex-col items-center justify-center text-[#c5c5d3] p-2 opacity-70 min-w-[72px] hover:text-[#b6c4ff] transition-colors active:translate-y-0.5 duration-150" href="#">
+<span class="material-symbols-outlined">pending_actions</span>
+<span class="text-[11px] font-medium tracking-wide uppercase mt-1">Queue</span>
+</a>
+<!-- History -->
+<a class="flex flex-col items-center justify-center text-[#c5c5d3] p-2 opacity-70 min-w-[72px] hover:text-[#b6c4ff] transition-colors active:translate-y-0.5 duration-150" href="#">
+<span class="material-symbols-outlined">task_alt</span>
+<span class="text-[11px] font-medium tracking-wide uppercase mt-1">History</span>
+</a>
+<!-- Account -->
+<a class="flex flex-col items-center justify-center text-[#c5c5d3] p-2 opacity-70 min-w-[72px] hover:text-[#b6c4ff] transition-colors active:translate-y-0.5 duration-150" href="#">
+<span class="material-symbols-outlined">manage_accounts</span>
+<span class="text-[11px] font-medium tracking-wide uppercase mt-1">Account</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Payment Selection | GovPH CivicDirect</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#b6c4ff",
+                        "surface": "#f9f9ff",
+                        "primary-container": "#1e3a8a",
+                        "tertiary-fixed": "#ffdbcb",
+                        "on-tertiary-fixed-variant": "#773205",
+                        "on-secondary-fixed": "#00201c",
+                        "on-background": "#141b2b",
+                        "inverse-on-surface": "#edf0ff",
+                        "surface-container-high": "#e1e8fd",
+                        "primary-fixed": "#dce1ff",
+                        "on-secondary-fixed-variant": "#005048",
+                        "on-primary-fixed": "#00164e",
+                        "tertiary": "#4b1c00",
+                        "surface-container": "#e9edff",
+                        "outline-variant": "#c5c5d3",
+                        "on-tertiary-container": "#f39461",
+                        "tertiary-container": "#6e2c00",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "surface-container-highest": "#dce2f7",
+                        "surface-bright": "#f9f9ff",
+                        "on-primary-container": "#90a8ff",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#71f8e4",
+                        "background": "#f9f9ff",
+                        "surface-container-low": "#f1f3ff",
+                        "outline": "#757682",
+                        "secondary-container": "#6df5e1",
+                        "primary": "#00236f",
+                        "on-primary-fixed-variant": "#264191",
+                        "surface-variant": "#dce2f7",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#d3daef",
+                        "secondary": "#006b5f",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#141b2b",
+                        "inverse-surface": "#293040",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#ffb691",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#341100",
+                        "on-secondary-container": "#006f64",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#444651",
+                        "surface-tint": "#4059aa",
+                        "secondary-fixed-dim": "#4fdbc8",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom hide for side nav on transactional screens */
+        .transactional-focused .sidebar-hide { display: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface transactional-focused">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center px-8 h-20 max-w-[1440px] mx-auto">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold tracking-tighter text-blue-900 dark:text-blue-50" style=""><span style="font-family: Inter; background-color: rgba(249, 249, 255, 0.8);">Citizen Central</span></span>
+<div class="h-6 w-px bg-outline-variant/30 ml-4"></div>
+<span class="text-on-surface-variant font-medium tracking-tight px-4" style="">Payment Portal</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center bg-surface-container-low px-4 py-2 rounded-full border-b-2 border-transparent focus-within:border-secondary transition-all">
+<span class="material-symbols-outlined text-outline" data-icon="search" style="">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-64 ml-2" placeholder="Search transactions..." type="text">
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="notifications" style="">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="help_outline" style="">help_outline</button>
+<img alt="User profile photo" class="w-10 h-10 rounded-full object-cover border-2 border-surface-container-highest" data-alt="Professional portrait of a Filipino man in his 30s with short dark hair and a friendly expression, studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNIHQnqcEbVY56XQZtS-4unXRjIBs9h6tWuDHFLriKrOIyFe3J24A02KgdCbIwoQE0px4klg-RZTk5mw2G4O5OTIDMD9L0PP3eD9EEBO9wvK12zPImy-erE9GdbllAPZ2GnSXjowuLCHLsQQta0_1BDPTVjsxT4Lp2WKKw5PXWlEgveksCU5WbhpDVxQjV6ntVGHY8N61pO8NkNX9uGlDyb6q-RZ4Pl6pMJZ28GNvBESzK3wq0Yw36bu2mbNSeKjfUYsNa1dZevlw" style="">
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Shell -->
+<main class="pt-32 pb-24 max-w-[1440px] mx-auto px-8 lg:px-12">
+<!-- Header Section -->
+<div class="mb-12">
+<nav class="flex items-center gap-2 mb-4">
+<span class="text-label-sm uppercase tracking-widest text-on-surface-variant/60 font-semibold" style="">Services</span>
+<span class="material-symbols-outlined text-sm text-on-surface-variant/40" data-icon="chevron_right" style="">chevron_right</span>
+<span class="text-label-sm uppercase tracking-widest text-on-surface-variant/60 font-semibold" style="">NBI Clearance</span>
+<span class="material-symbols-outlined text-sm text-on-surface-variant/40" data-icon="chevron_right" style="">chevron_right</span>
+<span class="text-label-sm uppercase tracking-widest text-primary font-bold" style="">Secure Payment</span>
+</nav>
+<h1 class="text-display-lg font-black text-on-surface tracking-tighter leading-none mb-2" style="">Finalize Your Application</h1>
+<p class="text-body-lg text-on-surface-variant max-w-2xl" style="">Confirm your service details and select a secure payment method to proceed with your transaction.</p>
+</div>
+<!-- Asymmetric Multi-column Layout -->
+<div class="grid grid-cols-12 gap-12 items-start">
+<!-- Left Column: Payment Methods Selection -->
+<div class="col-span-12 lg:col-span-8 space-y-8">
+<section>
+<div class="flex items-center gap-3 mb-6">
+<div class="w-2 h-8 bg-secondary rounded-full"></div>
+<h2 class="text-headline-md font-bold text-on-surface" style="">Digital Wallets</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- GCash Card -->
+<label class="group relative flex items-center p-6 bg-surface-container-lowest border-2 border-transparent hover:border-primary-container rounded-xl shadow-sm cursor-pointer transition-all active:scale-95" style="">
+<input checked="" class="hidden peer" name="payment_method" type="radio">
+<div class="peer-checked:bg-primary-container/10 absolute inset-0 rounded-xl border-2 peer-checked:border-primary-container pointer-events-none"></div>
+<div class="flex items-center gap-4 w-full">
+<div class="w-14 h-14 bg-blue-50 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-blue-600 text-3xl" data-icon="account_balance_wallet" style="font-variation-settings: &quot;FILL&quot; 1;">account_balance_wallet</span>
+</div>
+<div class="flex-1">
+<p class="font-bold text-on-surface" style="">GCash</p>
+<p class="text-xs text-on-surface-variant" style="">Instant processing &amp; No convenience fee</p>
+</div>
+<span class="material-symbols-outlined text-primary-container opacity-0 peer-checked:opacity-100" data-icon="check_circle" style="font-variation-settings: &quot;FILL&quot; 1;">check_circle</span>
+</div>
+</label>
+<!-- Maya Card -->
+<label class="group relative flex items-center p-6 bg-surface-container-lowest border-2 border-transparent hover:border-primary-container rounded-xl shadow-sm cursor-pointer transition-all active:scale-95" style="">
+<input class="hidden peer" name="payment_method" type="radio">
+<div class="peer-checked:bg-primary-container/10 absolute inset-0 rounded-xl border-2 peer-checked:border-primary-container pointer-events-none"></div>
+<div class="flex items-center gap-4 w-full">
+<div class="w-14 h-14 bg-emerald-50 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-emerald-600 text-3xl" data-icon="smartphone" style="font-variation-settings: &quot;FILL&quot; 1;">smartphone</span>
+</div>
+<div class="flex-1">
+<p class="font-bold text-on-surface" style="">Maya</p>
+<p class="text-xs text-on-surface-variant" style="">Pay with linked Maya number</p>
+</div>
+<span class="material-symbols-outlined text-primary-container opacity-0 peer-checked:opacity-100" data-icon="check_circle" style="font-variation-settings: &quot;FILL&quot; 1;">check_circle</span>
+</div>
+</label>
+</div>
+</section>
+<section>
+<div class="flex items-center gap-3 mb-6">
+<div class="w-2 h-8 bg-primary rounded-full"></div>
+<h2 class="text-headline-md font-bold text-on-surface" style="">Cards &amp; QR</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Credit/Debit Card -->
+<label class="group relative flex items-center p-6 bg-surface-container-lowest border-2 border-transparent hover:border-primary-container rounded-xl shadow-sm cursor-pointer transition-all active:scale-95" style="">
+<input class="hidden peer" name="payment_method" type="radio">
+<div class="peer-checked:bg-primary-container/10 absolute inset-0 rounded-xl border-2 peer-checked:border-primary-container pointer-events-none"></div>
+<div class="flex items-center gap-4 w-full">
+<div class="w-14 h-14 bg-slate-100 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-700 text-3xl" data-icon="credit_card" style="font-variation-settings: &quot;FILL&quot; 1;">credit_card</span>
+</div>
+<div class="flex-1">
+<p class="font-bold text-on-surface" style="">Credit / Debit Card</p>
+<p class="text-xs text-on-surface-variant" style="">Visa, Mastercard, JCB</p>
+</div>
+<span class="material-symbols-outlined text-primary-container opacity-0 peer-checked:opacity-100" data-icon="check_circle" style="font-variation-settings: &quot;FILL&quot; 1;">check_circle</span>
+</div>
+</label>
+<!-- QR Ph -->
+<label class="group relative flex items-center p-6 bg-surface-container-lowest border-2 border-transparent hover:border-primary-container rounded-xl shadow-sm cursor-pointer transition-all active:scale-95" style="">
+<input class="hidden peer" name="payment_method" type="radio">
+<div class="peer-checked:bg-primary-container/10 absolute inset-0 rounded-xl border-2 peer-checked:border-primary-container pointer-events-none"></div>
+<div class="flex items-center gap-4 w-full">
+<div class="w-14 h-14 bg-red-50 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-red-600 text-3xl" data-icon="qr_code_2" style="">qr_code_2</span>
+</div>
+<div class="flex-1">
+<p class="font-bold text-on-surface" style="">QR Ph</p>
+<p class="text-xs text-on-surface-variant" style="">Scan using any banking app</p>
+</div>
+<span class="material-symbols-outlined text-primary-container opacity-0 peer-checked:opacity-100" data-icon="check_circle" style="font-variation-settings: &quot;FILL&quot; 1;">check_circle</span>
+</div>
+</label>
+</div>
+</section>
+<!-- Promotional Banner: Bento Style -->
+<div class="relative overflow-hidden bg-primary-container rounded-2xl p-8 text-white flex items-center justify-between">
+<div class="relative z-10 max-w-md">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest mb-4 inline-block" style="">Security First</span>
+<h3 class="text-headline-md font-bold mb-2" style="">Verified Citizen Protection</h3>
+<p class="text-on-primary-container/80 text-sm" style="">Every payment made through CivicDirect is encrypted and protected by National Cybersecurity Standards. Your data is always safe.</p>
+</div>
+<div class="absolute right-[-10%] top-[-20%] opacity-10">
+<span class="material-symbols-outlined text-[200px]" data-icon="shield_with_heart" style="font-variation-settings: &quot;FILL&quot; 1;">shield_with_heart</span>
+</div>
+<div class="hidden md:block relative z-10">
+<div class="w-32 h-32 rounded-xl bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-5xl text-on-primary-container" data-icon="lock" style="">lock</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Order Summary -->
+<aside class="col-span-12 lg:col-span-4 sticky top-28">
+<div class="bg-surface-container-lowest rounded-2xl shadow-xl p-8 border border-outline-variant/10">
+<div class="mb-8">
+<h3 class="text-label-sm uppercase tracking-[0.2em] text-on-surface-variant font-black mb-6" style="">Payment Summary</h3>
+<!-- Transaction Item -->
+<div class="flex items-start gap-4 mb-6">
+<div class="bg-surface-container p-3 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="description" style="">description</span>
+</div>
+<div>
+<p class="font-bold text-on-surface leading-tight" style="">NBI Clearance Application</p>
+<p class="text-xs text-on-surface-variant" style="">Reference: CIV-8829-XJ2</p>
+</div>
+</div>
+<div class="space-y-4 border-t border-outline-variant/20 pt-6">
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant" style="">Service Fee</span>
+<span class="text-on-surface font-medium" style="">₱130.00</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant" style="">System Processing</span>
+<span class="text-on-surface font-medium" style="">₱25.00</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant" style="">Convenience Fee</span>
+<span class="text-secondary font-bold" style="">FREE</span>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t-4 border-double border-outline-variant/30 flex justify-between items-end">
+<div>
+<span class="text-[10px] uppercase font-bold text-on-surface-variant tracking-widest" style="">Total Payable</span>
+<p class="text-3xl font-black text-primary tracking-tighter" style="">₱155.00</p>
+</div>
+<div class="text-right">
+<span class="text-[10px] text-on-surface-variant italic" style="">VAT Inclusive</span>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl font-bold tracking-tight hover:bg-primary-container active:scale-95 transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-2" style="">
+                            Confirm Payment
+                            <span class="material-symbols-outlined text-lg" data-icon="arrow_forward" style="">arrow_forward</span>
+</button>
+<button class="w-full bg-transparent text-primary py-4 rounded-xl font-semibold text-sm hover:bg-surface-container-low transition-colors" style="">
+                            Cancel Transaction
+                        </button>
+</div>
+<div class="mt-8 flex items-center justify-center gap-4 grayscale opacity-40">
+<span class="material-symbols-outlined text-2xl" data-icon="security" style="">security</span>
+<span class="material-symbols-outlined text-2xl" data-icon="verified_user" style="">verified_user</span>
+<span class="material-symbols-outlined text-2xl" data-icon="encrypted" style="">encrypted</span>
+</div>
+</div>
+<!-- Assistance Card -->
+<div class="mt-6 p-6 bg-surface-container-high rounded-2xl flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="support_agent" style="">support_agent</span>
+<div>
+<p class="text-sm font-bold text-on-surface" style="">Need help paying?</p>
+<a class="text-xs text-primary font-medium hover:underline" href="#" style="">Contact Support Specialist</a>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 mt-auto bg-slate-50 dark:bg-slate-950 border-t border-slate-200/20 dark:border-slate-800/20">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 max-w-[1440px] mx-auto">
+<div class="mb-6 md:mb-0">
+<span class="font-black text-blue-900 dark:text-blue-50 text-xl tracking-tighter" style="">CivicDirect</span>
+<p class="font-inter text-xs tracking-wide uppercase text-slate-500 dark:text-slate-400 mt-2" style="">© 2024 Government of the Philippines. All Rights Reserved.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-inter text-xs tracking-wide uppercase text-slate-500 dark:text-slate-400 hover:underline decoration-blue-900/30 dark:decoration-blue-400/30 opacity-80 hover:opacity-100 transition-opacity" href="#" style="">Privacy Policy</a>
+<a class="font-inter text-xs tracking-wide uppercase text-slate-500 dark:text-slate-400 hover:underline decoration-blue-900/30 dark:decoration-blue-400/30 opacity-80 hover:opacity-100 transition-opacity" href="#" style="">Terms of Service</a>
+<a class="font-inter text-xs tracking-wide uppercase text-slate-500 dark:text-slate-400 hover:underline decoration-blue-900/30 dark:decoration-blue-400/30 opacity-80 hover:opacity-100 transition-opacity" href="#" style="">Accessibility</a>
+<a class="font-inter text-xs tracking-wide uppercase text-slate-500 dark:text-slate-400 hover:underline decoration-blue-900/30 dark:decoration-blue-400/30 opacity-80 hover:opacity-100 transition-opacity" href="#" style="">Contact Us</a>
+</div>
+</div>
+</footer>
+</body></html>

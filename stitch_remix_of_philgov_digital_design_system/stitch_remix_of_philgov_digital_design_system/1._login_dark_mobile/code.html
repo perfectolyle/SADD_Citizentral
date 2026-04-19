@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CitizenCentral | Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#1e293b",
+                        "surface-bright": "#0f172a",
+                        "primary-fixed-dim": "#334155",
+                        "on-surface-variant": "#94a3b8",
+                        "secondary-fixed-dim": "#2dd4bf",
+                        "secondary": "#14b8a6",
+                        "on-tertiary-fixed": "#0f172a",
+                        "on-secondary-container": "#ccfbf1",
+                        "error": "#f87171",
+                        "inverse-on-surface": "#0f172a",
+                        "primary": "#3b82f6",
+                        "surface-container": "#111827",
+                        "tertiary": "#f97316",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#fef2f2",
+                        "on-primary-fixed-variant": "#93c5fd",
+                        "on-primary-fixed": "#eff6ff",
+                        "background": "#0b1326",
+                        "tertiary-fixed-dim": "#fdba74",
+                        "surface-container-highest": "#1e293b",
+                        "surface": "#0b1326",
+                        "surface-variant": "#1e293b",
+                        "on-tertiary-fixed-variant": "#ffedd5",
+                        "on-secondary-fixed": "#f0fdfa",
+                        "primary-container": "#1e3a8a",
+                        "inverse-primary": "#3b82f6",
+                        "surface-tint": "#3b82f6",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#991b1b",
+                        "secondary-fixed": "#99f6e4",
+                        "surface-container-low": "#0f172a",
+                        "secondary-container": "#134e4a",
+                        "on-background": "#f8fafc",
+                        "tertiary-container": "#7c2d12",
+                        "surface-container-lowest": "#020617",
+                        "on-surface": "#f1f5f9",
+                        "outline": "#475569",
+                        "on-secondary-fixed-variant": "#2dd4bf",
+                        "outline-variant": "#334155",
+                        "on-primary-container": "#bfdbfe",
+                        "on-tertiary-container": "#fed7aa",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#ffedd5",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#f1f5f9",
+                        "primary-fixed": "#dbeafe",
+                        "surface-dim": "#0f172a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .input-civic:focus {
+            outline: none;
+            border-bottom-color: #14b8a6; 
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-[#0b1326] text-on-surface min-h-screen flex flex-col items-center justify-center p-6 selection:bg-blue-500/30">
+<!-- Background Decoration -->
+<div class="fixed top-0 left-0 w-full h-full -z-10 overflow-hidden">
+<div class="absolute -top-24 -left-24 w-96 h-96 bg-primary-container opacity-20 rounded-full blur-3xl"></div>
+<div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-secondary-container opacity-10 rounded-full blur-[120px]"></div>
+</div>
+<!-- Main Authentication Container -->
+<main class="w-full max-w-md flex flex-col items-center space-y-12">
+<!-- Brand Identity -->
+<header class="flex flex-col items-center space-y-4">
+<div class="w-16 h-16 bg-primary flex items-center justify-center rounded-xl shadow-[0_8px_32px_0_rgba(11,19,38,0.8)]">
+<span class="material-symbols-outlined text-on-primary text-4xl" data-icon="account_balance">account_balance</span>
+</div>
+<div class="text-center">
+<h1 class="text-xl font-black text-blue-100 tracking-tighter uppercase">CitizenCentral</h1>
+<p class="text-[11px] font-semibold tracking-widest text-on-surface-variant uppercase mt-1">Digital Republic</p>
+</div>
+</header>
+<!-- Form Section -->
+<section class="w-full bg-[#020617]/40 backdrop-blur-xl border border-white/5 rounded-xl p-8 space-y-8 shadow-2xl">
+<div class="space-y-2">
+<h2 class="text-[2rem] font-bold tracking-tight text-on-surface leading-tight">Welcome back</h2>
+<p class="text-on-surface-variant text-lg">Sign in to your secure government account to access digital services.</p>
+</div>
+<!-- PhilSys SSO -->
+<button class="w-full bg-primary hover:bg-blue-600 text-white py-4 px-6 rounded-lg font-bold transition-all flex items-center justify-center gap-3 group active:scale-[0.98] shadow-lg shadow-blue-900/20">
+<span class="material-symbols-outlined text-2xl" data-icon="fingerprint" style="font-variation-settings: 'FILL' 1;">fingerprint</span>
+                Sign in with PhilSys ID
+            </button>
+<div class="relative flex items-center py-4">
+<div class="flex-grow border-t border-white/10"></div>
+<span class="flex-shrink mx-4 text-slate-500 text-xs font-bold tracking-[0.1em]">OR CONTINUE WITH</span>
+<div class="flex-grow border-t border-white/10"></div>
+</div>
+<!-- Credentials Form -->
+<form class="space-y-6">
+<div class="space-y-1">
+<label class="block text-[11px] font-bold tracking-widest text-slate-400 uppercase" for="id-input">Email or Citizen ID</label>
+<input class="w-full bg-slate-900/50 border-0 border-b-2 border-white/10 px-4 py-3 text-on-surface placeholder:text-slate-600 focus:border-blue-500 focus:ring-0 transition-all rounded-t-lg" id="id-input" placeholder="e.g. 1234-5678-9012" type="text"/>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between items-center">
+<label class="block text-[11px] font-bold tracking-widest text-slate-400 uppercase" for="password-input">Password</label>
+<a class="text-xs font-bold text-blue-400 tracking-wide hover:text-blue-300" href="#">Forgot?</a>
+</div>
+<div class="relative">
+<input class="w-full bg-slate-900/50 border-0 border-b-2 border-white/10 px-4 py-3 text-on-surface placeholder:text-slate-600 focus:border-blue-500 focus:ring-0 transition-all rounded-t-lg" id="password-input" placeholder="••••••••" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-blue-400" type="button">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+<button class="w-full bg-white/5 hover:bg-white/10 text-blue-100 py-4 px-6 rounded-lg font-bold transition-all active:scale-[0.98] border border-white/5" type="submit">
+                    Login
+                </button>
+</form>
+</section>
+<!-- Footer Actions -->
+<footer class="text-center space-y-6 pb-8">
+<p class="text-slate-400">New to CitizenCentral? <a class="text-blue-400 font-bold hover:text-blue-300 underline-offset-4 decoration-blue-400/30 underline" href="#">Register here</a></p>
+<div class="flex items-center justify-center space-x-6">
+<div class="flex items-center space-x-2 text-slate-500 text-xs font-semibold">
+<span class="material-symbols-outlined text-sm" data-icon="verified_user">verified_user</span>
+<span>Secure Encryption</span>
+</div>
+<div class="w-px h-3 bg-white/10"></div>
+<div class="flex items-center space-x-2 text-slate-500 text-xs font-semibold">
+<span class="material-symbols-outlined text-sm" data-icon="help">help</span>
+<span>Need Help?</span>
+</div>
+</div>
+</footer>
+</main>
+</body></html>

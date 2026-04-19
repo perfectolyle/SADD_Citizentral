@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CitizenCentral - Digital Services</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#293040",
+                        "surface-bright": "#1a1c22",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "on-surface-variant": "#c5c5d3",
+                        "secondary-fixed-dim": "#4fdbc8",
+                        "secondary": "#71f8e4",
+                        "on-tertiary-fixed": "#341100",
+                        "on-secondary-container": "#b6fff3",
+                        "error": "#ffb4ab",
+                        "inverse-on-surface": "#141b2b",
+                        "primary": "#b6c4ff",
+                        "surface-container": "#1e2432",
+                        "tertiary": "#ffb691",
+                        "on-primary": "#00236f",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#264191",
+                        "on-primary-fixed": "#00164e",
+                        "background": "#0b1326",
+                        "tertiary-fixed-dim": "#ffb691",
+                        "surface-container-highest": "#343a4a",
+                        "surface": "#0b1326",
+                        "surface-variant": "#444651",
+                        "on-tertiary-fixed-variant": "#773205",
+                        "on-secondary-fixed": "#00201c",
+                        "primary-container": "#1e3a8a",
+                        "inverse-primary": "#00236f",
+                        "surface-tint": "#b6c4ff",
+                        "on-secondary": "#003731",
+                        "error-container": "#93000a",
+                        "secondary-fixed": "#71f8e4",
+                        "surface-container-low": "#141b2b",
+                        "secondary-container": "#005048",
+                        "on-background": "#e1e8fd",
+                        "tertiary-container": "#6e2c00",
+                        "surface-container-lowest": "#0b0e14",
+                        "on-surface": "#e1e8fd",
+                        "outline": "#8e909e",
+                        "on-secondary-fixed-variant": "#005048",
+                        "outline-variant": "#444651",
+                        "on-primary-container": "#dce1ff",
+                        "on-tertiary-container": "#ffdbcb",
+                        "on-error": "#690005",
+                        "tertiary-fixed": "#ffdbcb",
+                        "on-tertiary": "#5d2300",
+                        "inverse-surface": "#e1e8fd",
+                        "primary-fixed": "#dce1ff",
+                        "surface-dim": "#0b0e14"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b1326;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-slate-950/70 backdrop-blur-md fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 w-full border-b border-white/5 shadow-[0_8px_32px_0_rgba(11,19,38,0.8)]">
+<div class="flex items-center gap-3 active:scale-95 duration-200 transition-colors">
+<span class="material-symbols-outlined text-blue-400" data-icon="account_balance">account_balance</span>
+<h1 class="font-['Inter'] font-black tracking-tighter text-blue-100 text-xl uppercase">CitizenCentral</h1>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden bg-white/5 border border-white/10 active:scale-95 duration-200">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFBMjMxqUo634wzm1CkEibE1x9uz0BJMMouO0l7xGIQYFaUfUUUxqvDIbeoDM7irj31ms19jOOmCmEhlu4s62cpD8tn8O5lxPcQBfkt1puQZGWCiWZcD_Ke-SUgouya_7mUviGEfELr9hjc_wlw030AlL0y7gFW2tkPH7-B4UAR15x-mhEdBNMlKbgQlBVAiKYsD7B42wSRzPiegxzi3bs72oAlmixacjSowRS0RFcYolAoq0Xkt8e5BGmBFO0m5SbBt_BFBJifxw"/>
+</div>
+</header>
+<main class="px-6 pt-24">
+<!-- Search Section -->
+<section class="mb-8">
+<div class="relative group">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+</div>
+<input class="w-full h-14 pl-12 pr-4 bg-surface-container border-none rounded-xl text-on-surface placeholder:text-on-surface-variant/40 focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-high transition-all" placeholder="Search for government services..." type="text"/>
+</div>
+</section>
+<!-- Category Chips -->
+<section class="mb-10 -mx-6 px-6 overflow-x-auto flex gap-3 no-scrollbar">
+<button class="flex-shrink-0 px-6 py-2.5 rounded-full bg-primary text-on-primary text-sm font-semibold tracking-tight transition-transform active:scale-95">
+                All Services
+            </button>
+<button class="flex-shrink-0 px-6 py-2.5 rounded-full bg-surface-container text-on-surface-variant text-sm font-medium hover:bg-surface-container-highest transition-colors">
+                Civil Registry
+            </button>
+<button class="flex-shrink-0 px-6 py-2.5 rounded-full bg-surface-container text-on-surface-variant text-sm font-medium hover:bg-surface-container-highest transition-colors">
+                Health
+            </button>
+<button class="flex-shrink-0 px-6 py-2.5 rounded-full bg-surface-container text-on-surface-variant text-sm font-medium hover:bg-surface-container-highest transition-colors">
+                Business
+            </button>
+<button class="flex-shrink-0 px-6 py-2.5 rounded-full bg-surface-container text-on-surface-variant text-sm font-medium hover:bg-surface-container-highest transition-colors">
+                Taxes
+            </button>
+</section>
+<!-- Featured Service -->
+<section class="mb-12">
+<h2 class="font-headline text-[11px] font-bold tracking-widest uppercase text-on-surface-variant/60 mb-4">Featured Service</h2>
+<div class="relative overflow-hidden rounded-3xl bg-primary-container text-on-primary-container p-8 shadow-[0px_20px_40px_rgba(0,0,0,0.5)] group">
+<div class="absolute -right-12 -top-12 w-48 h-48 bg-primary rounded-full opacity-10 blur-3xl transition-transform group-hover:scale-110"></div>
+<div class="relative z-10">
+<div class="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center mb-6 backdrop-blur-md">
+<span class="material-symbols-outlined text-3xl text-primary" data-icon="travel" style="font-variation-settings: 'FILL' 1;">travel</span>
+</div>
+<h3 class="text-2xl font-bold tracking-tight mb-2 text-white">E-Passport Renewal</h3>
+<p class="text-blue-100/70 leading-relaxed max-w-[80%] mb-8 text-sm">Schedule your renewal appointment and process payments securely in minutes.</p>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-xl font-bold text-sm transition-all hover:gap-4 active:scale-95">
+                        Apply Now
+                        <span class="material-symbols-outlined text-lg" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Other Services List -->
+<section class="mb-12">
+<div class="flex justify-between items-end mb-6">
+<h2 class="font-headline text-2xl font-bold tracking-tight text-white">Other Services</h2>
+<a class="text-sm font-semibold text-secondary hover:underline decoration-2 underline-offset-4" href="#">View all</a>
+</div>
+<div class="space-y-4">
+<!-- Service Item 1 -->
+<div class="flex items-center gap-5 p-4 bg-surface-container rounded-2xl transition-all hover:bg-surface-container-high active:scale-[0.98] border border-white/5">
+<div class="w-14 h-14 bg-secondary-container/30 text-secondary rounded-xl flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-2xl" data-icon="badge">badge</span>
+</div>
+<div class="flex-grow">
+<h4 class="font-bold text-on-surface tracking-tight">National ID Registration</h4>
+<p class="text-xs text-on-surface-variant mt-0.5">PhilSys identity verification</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="chevron_right">chevron_right</span>
+</div>
+<!-- Service Item 2 -->
+<div class="flex items-center gap-5 p-4 bg-surface-container rounded-2xl transition-all hover:bg-surface-container-high active:scale-[0.98] border border-white/5">
+<div class="w-14 h-14 bg-surface-container-highest text-primary rounded-xl flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-2xl" data-icon="directions_car">directions_car</span>
+</div>
+<div class="flex-grow">
+<h4 class="font-bold text-on-surface tracking-tight">Driver's License</h4>
+<p class="text-xs text-on-surface-variant mt-0.5">Renewal and student permits</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="chevron_right">chevron_right</span>
+</div>
+<!-- Service Item 3 -->
+<div class="flex items-center gap-5 p-4 bg-surface-container rounded-2xl transition-all hover:bg-surface-container-high active:scale-[0.98] border border-white/5">
+<div class="w-14 h-14 bg-tertiary-container/30 text-tertiary rounded-xl flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-2xl" data-icon="receipt_long">receipt_long</span>
+</div>
+<div class="flex-grow">
+<h4 class="font-bold text-on-surface tracking-tight">Tax Identification Number</h4>
+<p class="text-xs text-on-surface-variant mt-0.5">BIR application and e-filing</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- Advisory Banner -->
+<section class="mb-8">
+<div class="bg-surface-container-high border border-white/5 rounded-3xl p-6 flex gap-6 items-center">
+<div class="flex-grow">
+<span class="text-[10px] font-black uppercase tracking-[0.2em] text-secondary mb-2 block">System Alert</span>
+<p class="text-sm font-medium text-on-surface leading-snug">Scheduled maintenance for PhilHealth portal on Oct 24, 10PM.</p>
+</div>
+<div class="w-16 h-16 bg-white/5 backdrop-blur rounded-full flex items-center justify-center flex-shrink-0 rotate-12">
+<span class="material-symbols-outlined text-secondary" data-icon="info">info</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-[#0b1326]/80 backdrop-blur-2xl fixed bottom-0 w-full z-50 flex justify-around items-center h-20 px-2 border-t border-white/10 shadow-[0_-4px_24px_rgba(0,0,0,0.4)] pb-safe">
+<a class="flex flex-col items-center justify-center text-slate-500 px-4 py-1.5 hover:text-teal-400 transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-widest mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#1e3a8a] text-blue-100 rounded-xl px-4 py-1.5 transition-all hover:text-teal-400 active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-widest mt-1">Services</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 px-4 py-1.5 hover:text-teal-400 transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="folder_open">folder_open</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-widest mt-1">Files</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 px-4 py-1.5 hover:text-teal-400 transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-widest mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

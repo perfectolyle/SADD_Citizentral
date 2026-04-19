@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Citizen Portal | Smart Form</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#c5c5d3",
+                        "tertiary-container": "#6e2c00",
+                        "surface-container-low": "#131b2e",
+                        "on-secondary": "#003731",
+                        "surface-variant": "#2d3449",
+                        "error-container": "#93000a",
+                        "inverse-surface": "#dae2fd",
+                        "on-background": "#dae2fd",
+                        "background": "#0b1326",
+                        "on-error-container": "#ffdad6",
+                        "surface-dim": "#0b1326",
+                        "on-surface": "#dae2fd",
+                        "surface-container-lowest": "#060e20",
+                        "secondary-container": "#04b4a2",
+                        "error": "#ffb4ab",
+                        "surface-container-highest": "#2d3449",
+                        "tertiary-fixed": "#ffdbcb",
+                        "on-tertiary-fixed": "#341100",
+                        "on-secondary-fixed": "#00201c",
+                        "primary": "#b6c4ff",
+                        "surface-bright": "#31394d",
+                        "on-primary-fixed-variant": "#264191",
+                        "primary-container": "#1e3a8a",
+                        "inverse-on-surface": "#283044",
+                        "tertiary": "#ffb691",
+                        "outline": "#8f909d",
+                        "surface-container-high": "#222a3d",
+                        "on-error": "#690005",
+                        "surface-tint": "#b6c4ff",
+                        "tertiary-fixed-dim": "#ffb691",
+                        "surface": "#0b1326",
+                        "inverse-primary": "#4059aa",
+                        "on-tertiary-container": "#f39461",
+                        "secondary-fixed-dim": "#4fdbc8",
+                        "on-tertiary": "#552000",
+                        "on-secondary-container": "#003f38",
+                        "on-secondary-fixed-variant": "#005048",
+                        "secondary": "#4fdbc8",
+                        "on-primary": "#05297a",
+                        "outline-variant": "#444651",
+                        "on-tertiary-fixed-variant": "#773205",
+                        "on-primary-fixed": "#00164e",
+                        "on-primary-container": "#90a8ff",
+                        "surface-container": "#171f33",
+                        "secondary-fixed": "#71f8e4",
+                        "primary-fixed": "#dce1ff",
+                        "primary-fixed-dim": "#b6c4ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-glass {
+            background: linear-gradient(135deg, rgba(182, 196, 255, 0.05) 0%, rgba(30, 58, 138, 0.05) 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body selection:bg-secondary/30">
+<!-- TopAppBar -->
+<header class="bg-slate-950/70 backdrop-blur-xl border-b border-slate-400/10 shadow-2xl shadow-indigo-500/5 docked full-width top-0 sticky z-50 flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-indigo-200" data-icon="account_balance">account_balance</span>
+<h1 class="font-inter tracking-tighter font-bold text-lg text-indigo-100">GovDirect</h1>
+</div>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-indigo-400/20">
+<img alt="User" class="w-full h-full object-cover" data-alt="close up of a professional male profile picture with soft lighting and professional office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDURPQ5FYDksKwT_k-gcPlGq4Y6TAQAtSvDhcs1EbZcP_9E9aec-Vhq9Xce1tvX2hM6xSt6fPQ-5E2BCp2VWC7tO5VAavbEIjr-uhGQvDj4SRYbmUFYd80s40UhYKI-57L_0aN9HojvRIRxo4EKgUIobefvZl2ZoU5vTfeTTpVEhNbteSl_qCxXgexK1GBRH__-NxbmhUHw2z-CerlzOu3HhzhNkMvuydRJOuoqi0NshQ-Mmrkpki2m3nbkCMj5f1hWNEN1puql10k"/>
+</div>
+</header>
+<main class="min-h-screen pb-32 px-5 pt-8">
+<!-- Wizard Stepper -->
+<section class="mb-10">
+<div class="flex justify-between items-center relative px-2">
+<!-- Progress Line Background -->
+<div class="absolute top-5 left-0 w-full h-[2px] bg-surface-container-highest z-0"></div>
+<!-- Active Progress Line -->
+<div class="absolute top-5 left-0 w-1/4 h-[2px] bg-secondary z-0"></div>
+<!-- Step 1: Personal -->
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-[0_0_20px_rgba(79,219,200,0.3)]">
+<span class="material-symbols-outlined text-sm" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-widest text-secondary">Profile</span>
+</div>
+<!-- Step 2: Address -->
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="home">home</span>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Contact</span>
+</div>
+<!-- Step 3: Identity -->
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="fingerprint">fingerprint</span>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Verify</span>
+</div>
+<!-- Step 4: Review -->
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="task_alt">task_alt</span>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Finish</span>
+</div>
+</div>
+</section>
+<!-- Form Content Header -->
+<header class="mb-8">
+<h2 class="text-3xl font-black tracking-tight text-white mb-2 leading-tight">Personal <br/><span class="text-secondary">Information</span></h2>
+<p class="text-on-surface-variant text-sm leading-relaxed max-w-[280px]">Please provide your legal details as they appear on your official government documents.</p>
+</header>
+<!-- Form Fields -->
+<form class="space-y-6">
+<!-- Full Name Field -->
+<div class="space-y-2">
+<label class="text-[11px] font-bold uppercase tracking-widest text-indigo-300/70 ml-1">Legal Full Name</label>
+<div class="relative group">
+<input class="w-full bg-surface-container-lowest border border-outline-variant/20 rounded-xl px-5 py-4 text-on-surface placeholder:text-slate-600 focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary/20 transition-all duration-300" placeholder="e.g. Alexander Pierce" type="text"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-slate-600 group-focus-within:text-secondary text-lg" data-icon="badge">badge</span>
+</div>
+</div>
+<!-- Date of Birth -->
+<div class="space-y-2">
+<label class="text-[11px] font-bold uppercase tracking-widest text-indigo-300/70 ml-1">Date of Birth</label>
+<div class="relative group">
+<input class="w-full bg-surface-container-lowest border border-outline-variant/20 rounded-xl px-5 py-4 text-on-surface focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary/20 transition-all duration-300 appearance-none" type="date"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-slate-600 group-focus-within:text-secondary text-lg pointer-events-none" data-icon="calendar_today">calendar_today</span>
+</div>
+</div>
+<!-- National Insurance / SSN -->
+<div class="space-y-2">
+<label class="text-[11px] font-bold uppercase tracking-widest text-indigo-300/70 ml-1">National Identifier</label>
+<div class="relative group">
+<input class="w-full bg-surface-container-lowest border border-outline-variant/20 rounded-xl px-5 py-4 text-on-surface placeholder:text-slate-600 focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary/20 transition-all duration-300" placeholder="••• •• ••••" type="password"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-slate-600 group-focus-within:text-secondary text-lg" data-icon="visibility_off">visibility_off</span>
+</div>
+<p class="text-[10px] text-on-surface-variant/60 ml-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="lock" style="font-variation-settings: 'FILL' 1;">lock</span>
+                    Encrypted and stored in your secure vault
+                </p>
+</div>
+<!-- Bento Card: Citizenship Status -->
+<div class="p-5 rounded-2xl bg-surface-container-high border border-white/5 shadow-inner shadow-white/5 mt-8">
+<h3 class="text-xs font-bold uppercase tracking-widest text-indigo-200 mb-4">Citizenship Status</h3>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-secondary/10 border border-secondary text-secondary" type="button">
+<span class="material-symbols-outlined text-xl" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-[11px] font-bold uppercase tracking-tight">Citizen</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-surface-container-lowest border border-outline-variant/10 text-on-surface-variant hover:bg-slate-800 transition-colors" type="button">
+<span class="material-symbols-outlined text-xl" data-icon="public">public</span>
+<span class="text-[11px] font-bold uppercase tracking-tight">Resident</span>
+</button>
+</div>
+</div>
+</form>
+<!-- Action Area -->
+<section class="mt-12 space-y-4">
+<button class="w-full py-5 rounded-xl bg-gradient-to-br from-secondary to-secondary-container text-on-secondary font-black text-sm uppercase tracking-[0.2em] shadow-[0_10px_30px_rgba(4,180,162,0.3)] active:scale-95 transition-transform">
+                Next Step
+            </button>
+<button class="w-full py-4 rounded-xl border border-outline-variant/20 text-on-surface-variant font-bold text-xs uppercase tracking-widest hover:bg-white/5 transition-colors">
+                Save for Later
+            </button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-slate-900/80 backdrop-blur-2xl border-t border-white/5 fixed bottom-0 w-full z-50 rounded-t-3xl shadow-[0_-8px_30px_rgb(0,0,0,0.12)] flex justify-around items-center h-20 pb-4 px-4 w-full">
+<div class="flex flex-col items-center justify-center text-slate-500 hover:text-indigo-200 transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-[11px] font-medium tracking-wide uppercase">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-teal-400 bg-teal-400/10 rounded-xl px-3 py-1 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="grid_view" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="text-[11px] font-medium tracking-wide uppercase">Services</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 hover:text-indigo-200 transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="shield_person">shield_person</span>
+<span class="text-[11px] font-medium tracking-wide uppercase">Vault</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 hover:text-indigo-200 transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="support_agent">support_agent</span>
+<span class="text-[11px] font-medium tracking-wide uppercase">Help</span>
+</div>
+</nav>
+<!-- Background Atmospheric Elements -->
+<div class="fixed top-[-10%] right-[-10%] w-[300px] h-[300px] rounded-full bg-primary-container/20 blur-[120px] -z-10"></div>
+<div class="fixed bottom-[-10%] left-[-10%] w-[300px] h-[300px] rounded-full bg-secondary/10 blur-[120px] -z-10"></div>
+</body></html>

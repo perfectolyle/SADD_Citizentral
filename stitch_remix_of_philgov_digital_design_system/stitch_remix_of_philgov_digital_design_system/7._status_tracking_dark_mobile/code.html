@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Application Status | CitizenCentral</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#282a36",
+                    "surface-bright": "#1a1c24",
+                    "primary-fixed-dim": "#b6c4ff",
+                    "on-surface-variant": "#c5c5d3",
+                    "secondary-fixed-dim": "#4fdbc8",
+                    "secondary": "#4fdbc8",
+                    "on-tertiary-fixed": "#341100",
+                    "on-secondary-container": "#6df5e1",
+                    "error": "#ffb4ab",
+                    "inverse-on-surface": "#141b2b",
+                    "primary": "#b6c4ff",
+                    "surface-container": "#1e212b",
+                    "tertiary": "#ffb691",
+                    "on-primary": "#002d6e",
+                    "on-error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#264191",
+                    "on-primary-fixed": "#00164e",
+                    "background": "#0b1326",
+                    "tertiary-fixed-dim": "#ffb691",
+                    "surface-container-highest": "#333544",
+                    "surface": "#0b1326",
+                    "surface-variant": "#444651",
+                    "on-tertiary-fixed-variant": "#773205",
+                    "on-secondary-fixed": "#00201c",
+                    "primary-container": "#1e3a8a",
+                    "inverse-primary": "#0056d0",
+                    "surface-tint": "#b6c4ff",
+                    "on-secondary": "#003731",
+                    "error-container": "#93000a",
+                    "secondary-fixed": "#71f8e4",
+                    "surface-container-low": "#1c1f28",
+                    "secondary-container": "#005048",
+                    "on-background": "#e1e2ec",
+                    "tertiary-container": "#6e2c00",
+                    "surface-container-lowest": "#0b0e14",
+                    "on-surface": "#e1e2ec",
+                    "outline": "#8f909c",
+                    "on-secondary-fixed-variant": "#005048",
+                    "outline-variant": "#444651",
+                    "on-primary-container": "#dce1ff",
+                    "on-tertiary-container": "#ffdbcb",
+                    "on-error": "#690005",
+                    "tertiary-fixed": "#ffdbcb",
+                    "on-tertiary": "#5d2700",
+                    "inverse-surface": "#e1e2ec",
+                    "primary-fixed": "#dce1ff",
+                    "surface-dim": "#11131a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+<!-- TopAppBar Component Refactored from COMPONENTS_15 -->
+<header class="bg-slate-950/70 backdrop-blur-md border-b border-white/5 fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-blue-400" data-icon="account_balance">account_balance</span>
+<h1 class="font-['Inter'] font-black tracking-tighter text-blue-100 text-xl uppercase tracking-tighter">CitizenCentral</h1>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden border border-white/10">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="Professional headshot of a person with a friendly expression in a neutral office setting, soft corporate lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCD5kNL5hEh2h4-I8Ws_rCWxZxaJDWK99LpA2qGF16iL0oNFWAVwZBj6G26kTjKOugmLbJowPq3pkdr6LsiUmYjNp3IqN8691LQP5g4IhrpWBj5tN3uwyP14wpndARAGE2Lm4u0DRRIbdGkZi0qUmTVyXAxcmTkNfKxqaUT8IoL2lDvUrzPZS4AhZm98SCdfCxYfFY0hp-Dj8YoacjpxOnM0WDEQM2L2ng0Kd671tSzojBTNiGxj3CMg28kGeCUZ6KGABka9rys5sA"/>
+</div>
+</header>
+<main class="px-6 pt-24 max-w-2xl mx-auto space-y-10">
+<!-- Header Section -->
+<section>
+<p class="text-[11px] font-medium tracking-wide uppercase text-on-surface-variant mb-1">Application Tracking</p>
+<h2 class="text-3xl font-extrabold tracking-tight text-white mb-2">Business License Renewal</h2>
+<div class="inline-flex items-center bg-surface-container-high px-3 py-1.5 rounded-full border border-white/5">
+<span class="text-sm font-bold text-primary mr-2">ID:</span>
+<span class="text-sm font-medium font-mono text-on-surface-variant">PH-2024-8892-BLR</span>
+</div>
+</section>
+<!-- Vertical Stepper -->
+<section class="bg-surface-container-lowest p-8 rounded-xl border border-white/5 shadow-2xl">
+<h3 class="text-xs font-bold uppercase tracking-[0.1em] text-on-surface-variant mb-10">Processing Status</h3>
+<div class="relative space-y-0">
+<!-- Completed Step -->
+<div class="relative flex gap-8 pb-12">
+<div class="absolute left-[19px] top-[40px] bottom-[-10px] w-[2px] bg-secondary/30"></div>
+<div class="relative z-10">
+<div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-on-secondary">
+<span class="material-symbols-outlined text-lg" data-icon="check" style="font-variation-settings: 'FILL' 0; font-weight: 700;">check</span>
+</div>
+</div>
+<div class="pt-1">
+<h4 class="text-lg font-bold text-on-surface-variant opacity-60">Submitted</h4>
+<p class="text-sm text-on-surface-variant opacity-60">Oct 24, 2024 • 09:15 AM</p>
+</div>
+</div>
+<!-- Active Step -->
+<div class="relative flex gap-8 pb-12">
+<div class="absolute left-[19px] top-[40px] bottom-[-10px] w-[2px] bg-white/5"></div>
+<div class="relative z-10">
+<div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-on-secondary ring-8 ring-secondary/20">
+<span class="text-lg font-black">2</span>
+</div>
+</div>
+<div class="pt-1">
+<h4 class="text-xl font-extrabold text-white">Under Review</h4>
+<p class="text-body-md text-on-surface-variant mt-1">Our verification team is currently validating your municipal documents and tax clearances.</p>
+<div class="mt-4 flex items-center gap-2 text-secondary font-semibold text-sm">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+                            Est. completion in 2 working days
+                        </div>
+</div>
+</div>
+<!-- Future Step -->
+<div class="relative flex gap-8 pb-12">
+<div class="absolute left-[19px] top-[40px] bottom-[-10px] w-[2px] bg-white/5"></div>
+<div class="relative z-10">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-outline">
+<span class="text-lg font-bold">3</span>
+</div>
+</div>
+<div class="pt-1">
+<h4 class="text-lg font-bold text-outline">Approved</h4>
+<p class="text-sm text-outline">Pending previous stage</p>
+</div>
+</div>
+<!-- Final Step -->
+<div class="relative flex gap-8">
+<div class="relative z-10">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-outline">
+<span class="text-lg font-bold">4</span>
+</div>
+</div>
+<div class="pt-1">
+<h4 class="text-lg font-bold text-outline">Completed</h4>
+<p class="text-sm text-outline">Certificate Issuance</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Submission Details -->
+<section class="space-y-4">
+<div class="flex justify-between items-end">
+<h3 class="text-xl font-extrabold tracking-tight text-white">Submission Details</h3>
+<button class="text-primary text-sm font-bold flex items-center gap-1 active:scale-95 transition-transform">
+                    Edit Submission <span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-6 rounded-xl space-y-4 border border-white/5">
+<div class="space-y-1">
+<p class="text-[10px] uppercase tracking-wider font-bold text-outline">Business Name</p>
+<p class="font-bold text-on-surface">Lumina Tech Solutions Inc.</p>
+</div>
+<div class="space-y-1">
+<p class="text-[10px] uppercase tracking-wider font-bold text-outline">TIN Number</p>
+<p class="font-bold text-on-surface">008-123-456-000</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border border-white/5">
+<p class="text-[10px] uppercase tracking-wider font-bold text-outline mb-3">Attachments</p>
+<div class="space-y-4">
+<!-- Drag and Drop Zone -->
+<div class="border-2 border-dashed border-outline-variant bg-surface-container-highest/10 rounded-xl p-6 flex flex-col items-center justify-center cursor-pointer hover:bg-white/5 transition-colors group">
+<span class="material-symbols-outlined text-primary text-3xl mb-2 group-hover:scale-110 transition-transform" data-icon="cloud_upload">cloud_upload</span>
+<p class="text-xs font-bold text-on-surface">Tap to upload files</p>
+<p class="text-[10px] text-outline">or drag and drop here</p>
+</div>
+<!-- Current Uploads Summary -->
+<div>
+<p class="text-[10px] font-bold text-on-surface-variant mb-2">Current Uploads</p>
+<div class="space-y-2">
+<!-- File Item 1 -->
+<div class="flex items-center justify-between bg-surface-container-lowest p-3 rounded-lg border border-white/5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="description">description</span>
+<div class="min-w-0">
+<p class="text-xs font-bold truncate max-w-[140px]">Barangay_Clearance.pdf</p>
+<p class="text-[9px] text-outline uppercase font-medium">1.2 MB • Completed</p>
+</div>
+</div>
+<button class="text-outline hover:text-error transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="delete">delete</span>
+</button>
+</div>
+<!-- File Item 2 -->
+<div class="flex items-center justify-between bg-surface-container-lowest p-3 rounded-lg border border-white/5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="image">image</span>
+<div class="min-w-0">
+<p class="text-xs font-bold truncate max-w-[140px]">Storefront_Photo.jpg</p>
+<p class="text-[9px] text-outline uppercase font-medium">4.5 MB • Completed</p>
+</div>
+</div>
+<button class="text-outline hover:text-error transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Help Support Card -->
+<section class="bg-primary-container p-1 rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+<div class="bg-primary-container/80 backdrop-blur-sm p-6 rounded-[14px] flex items-center justify-between gap-6 relative">
+<!-- Background decoration -->
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-white/5 rounded-full blur-2xl"></div>
+<div class="space-y-1">
+<h4 class="text-blue-100 font-extrabold text-lg">Need Assistance?</h4>
+<p class="text-blue-200/60 text-sm">Talk to a licensing officer for immediate help regarding your application.</p>
+</div>
+<button class="bg-white text-primary-container px-5 py-3 rounded-full font-bold text-sm whitespace-nowrap shadow-lg active:scale-95 duration-200">
+                    Get Support
+                </button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar Component Refactored from COMPONENTS_15 -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 h-20 bg-[#0b1326]/80 backdrop-blur-2xl border-t border-white/10 shadow-[0_-4px_24px_rgba(0,0,0,0.4)] pb-safe">
+<a class="flex flex-col items-center justify-center text-slate-500 px-4 py-1.5 hover:text-teal-400 transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-widest mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#1e3a8a] text-blue-100 rounded-xl px-4 py-1.5 transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-widest mt-1">Services</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 px-4 py-1.5 hover:text-teal-400 transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="folder_open">folder_open</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-widest mt-1">Files</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 px-4 py-1.5 hover:text-teal-400 transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-widest mt-1">Profile</span>
+</a>
+</nav>
+</body></html>
