@@ -7,9 +7,10 @@ export default function Login() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
-  const { login } = useAuth();
+  const [philsysId, setPhilsysId] = useState('');
+  const { login, loginWithPhilSys } = useAuth();
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
     setError('');
     
@@ -18,7 +19,19 @@ export default function Login() {
       return;
     }
 
-    const res = login(email, password);
+    const res = await login(email, password);
+    if (!res.success) {
+      setError(res.message);
+    }
+  };
+
+  const handlePhilSysLogin = async () => {
+    setError('');
+    
+    // For demo purposes, if it's empty, use the seeded citizen philsys id
+    const pid = philsysId || '1111-2222-3333-4444';
+    
+    const res = await loginWithPhilSys(pid);
     if (!res.success) {
       setError(res.message);
     }
@@ -84,11 +97,27 @@ export default function Login() {
               <h3 className="text-3xl font-bold text-on-surface tracking-tight mb-2">Welcome&nbsp;</h3>
               <p className="text-on-surface-variant">Securely sign in to your citizen account.</p>
             </header>
-            
-            <button className="w-full group flex items-center justify-center gap-3 bg-primary text-on-primary py-4 px-6 rounded-xl font-bold transition-all hover:brightness-110 active:scale-[0.98] mb-8 shadow-lg shadow-primary/10 cursor-pointer">
-              <span className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>fingerprint</span>
-              <span>Sign in with PhilSys SSO</span>
-            </button>
+
+            {error && (
+              <div className="mb-6 p-4 bg-error-container text-on-error-container rounded-lg text-sm" aria-live="polite" role="alert">
+                {error}
+              </div>
+            )}
+
+            <div className="mb-6">
+              <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2 ml-1">PhilSys ID (Demo: 1111-2222-3333-4444)</label>
+              <input 
+                className="w-full bg-surface-container-low border-0 border-b-2 border-outline-variant focus:border-primary focus:ring-0 px-4 py-3 text-on-surface placeholder:text-outline/40 transition-colors mb-4" 
+                placeholder="1111-2222-3333-4444" 
+                type="text"
+                value={philsysId}
+                onChange={(e) => setPhilsysId(e.target.value)}
+              />
+              <button onClick={handlePhilSysLogin} className="w-full group flex items-center justify-center gap-3 bg-primary text-on-primary py-4 px-6 rounded-xl font-bold transition-all hover:brightness-110 active:scale-[0.98] shadow-lg shadow-primary/10 cursor-pointer">
+                <span className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>fingerprint</span>
+                <span>Sign in with PhilSys SSO</span>
+              </button>
+            </div>
             
             <div className="relative flex items-center mb-8">
               <div className="flex-grow border-t border-outline-variant"></div>

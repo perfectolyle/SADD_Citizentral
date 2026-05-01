@@ -5,32 +5,44 @@ import CitizenLayout from '../layouts/CitizenLayout';
 
 export default function Payment() {
   const navigate = useNavigate();
-  const { activeRequest, completeRequest } = useProcess();
+  const { activeRequest, createPayment, completeRequest } = useProcess();
   
   const [method, setMethod] = useState('');
+  const [processing, setProcessing] = useState(false);
 
-  const handlePay = () => {
-    if (!method) {
-      alert("Please select a payment method before authorizing the payment.");
-      return;
-    }
-    completeRequest();
-    navigate('/completion');
-  };
+  const reqId = activeRequest?.id || "—";
+  const serviceName = activeRequest?.service || "Service Request";
 
-  const reqId = activeRequest?.id || "#2024-8891";
-  const serviceName = activeRequest?.service || "NBI Clearance Application";
-
-  // Dynamic calculations based on method
-  const baseFee = 130.00;
+  // Use the real service fee from the database (stored when startServiceRequest was called)
+  const baseFee = parseFloat(activeRequest?.fee || activeRequest?.service_type?.fee || 0);
   const processingFee = 25.00;
-  let convenienceFee = 0;
 
+  let convenienceFee = 0;
   if (method === 'card') convenienceFee = 15.00;
   else if (method === 'gcash' || method === 'maya') convenienceFee = 5.00;
   else if (method === 'qr') convenienceFee = 0;
 
   const total = baseFee + processingFee + convenienceFee;
+
+  const handlePay = async () => {
+    if (!method) {
+      alert("Please select a payment method before authorizing the payment.");
+      return;
+    }
+
+    setProcessing(true);
+
+    // Create the payment record in the database (ERD: payment_records table)
+    const paymentResult = await createPayment(method, total);
+
+    if (paymentResult?.success) {
+      await completeRequest();
+      navigate('/completion');
+    } else {
+      alert(paymentResult?.message || 'Payment failed. Please try again.');
+      setProcessing(false);
+    }
+  };
 
   return (
     <CitizenLayout>
@@ -185,12 +197,13 @@ export default function Payment() {
 
               <div className="space-y-4">
                 <button 
-                  onClick={handlePay} 
+                  onClick={handlePay}
+                  disabled={processing}
                   className={`w-full py-4 rounded-xl font-bold tracking-tight transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer 
-                    ${method ? 'bg-primary text-on-primary hover:brightness-110 active:scale-95' : 'bg-surface-container-high text-on-surface-variant opacity-70 cursor-not-allowed hover:bg-surface-container-high'}`}
+                    ${processing ? 'bg-surface-container-high text-on-surface-variant opacity-70 cursor-wait' : method ? 'bg-primary text-on-primary hover:brightness-110 active:scale-95' : 'bg-surface-container-high text-on-surface-variant opacity-70 cursor-not-allowed hover:bg-surface-container-high'}`}
                 >
-                  <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>lock</span>
-                  {method ? `Authorize ₱${total.toFixed(2)}` : 'Select Payment Method'}
+                  <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>{processing ? 'sync' : 'lock'}</span>
+                  {processing ? 'Processing Payment...' : method ? `Authorize ₱${total.toFixed(2)}` : 'Select Payment Method'}
                 </button>
                 <div className="flex items-center justify-center gap-2 opacity-50 mt-4">
                   <span className="material-symbols-outlined text-sm">verified_user</span>

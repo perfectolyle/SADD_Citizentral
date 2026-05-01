@@ -80,33 +80,33 @@ export default function SmartForm() {
                 {/* Field Group */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label className="block text-xs font-bold tracking-widest text-on-surface-variant uppercase">Full Legal Name</label>
-                    <input name="fullName" value={formData.fullName} onChange={handleChange} className="w-full bg-surface-container-low border-0 border-b-2 border-outline focus:border-secondary focus:ring-0 transition-all px-0 py-3 text-on-surface font-medium" type="text" placeholder="Juan Dela Cruz"/>
+                    <label htmlFor="fullName" className="block text-xs font-bold tracking-widest text-on-surface-variant uppercase">Full Legal Name</label>
+                    <input id="fullName" name="fullName" value={formData.fullName} onChange={handleChange} className="w-full bg-surface-container-low border-0 border-b-2 border-outline focus:border-secondary focus:ring-0 transition-all px-0 py-3 text-on-surface font-medium" type="text" placeholder="Juan Dela Cruz" aria-required="true" />
                     <p className="text-[11px] text-secondary flex items-center gap-1">
                       <span className="material-symbols-outlined text-xs">check_circle</span>
                       Verified via National ID
                     </p>
                   </div>
                   <div className="space-y-2">
-                    <label className="block text-xs font-bold tracking-widest text-on-surface-variant uppercase">Tax Identification Number</label>
-                    <input name="tin" value={formData.tin} onChange={handleChange} className="w-full bg-surface-container-low border-0 border-b-2 border-outline focus:border-secondary focus:ring-0 transition-all px-0 py-3 text-on-surface font-medium" placeholder="000-000-000-000" type="text" />
+                    <label htmlFor="tin" className="block text-xs font-bold tracking-widest text-on-surface-variant uppercase">Tax Identification Number</label>
+                    <input id="tin" name="tin" value={formData.tin} onChange={handleChange} className="w-full bg-surface-container-low border-0 border-b-2 border-outline focus:border-secondary focus:ring-0 transition-all px-0 py-3 text-on-surface font-medium" placeholder="000-000-000-000" type="text" aria-required="false" />
                     <p className="text-[11px] text-on-surface-variant/60">Standard 12-digit format</p>
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <label className="block text-xs font-bold tracking-widest text-on-surface-variant uppercase">Registered Address</label>
-                  <input name="address" value={formData.address} onChange={handleChange} className="w-full bg-surface-container-low border-0 border-b-2 border-outline focus:border-secondary focus:ring-0 transition-all px-0 py-3 text-on-surface font-medium" placeholder="Street, Barangay, City/Municipality" type="text" />
+                  <label htmlFor="address" className="block text-xs font-bold tracking-widest text-on-surface-variant uppercase">Registered Address</label>
+                  <input id="address" name="address" value={formData.address} onChange={handleChange} className="w-full bg-surface-container-low border-0 border-b-2 border-outline focus:border-secondary focus:ring-0 transition-all px-0 py-3 text-on-surface font-medium" placeholder="Street, Barangay, City/Municipality" type="text" aria-required="true" />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label className="block text-xs font-bold tracking-widest text-on-surface-variant uppercase">Email Address</label>
-                    <input name="email" value={formData.email} onChange={handleChange} className="w-full bg-surface-container-low border-0 border-b-2 border-outline focus:border-secondary focus:ring-0 transition-all px-0 py-3 text-on-surface font-medium" placeholder="email@example.com" type="email" />
+                    <label htmlFor="email" className="block text-xs font-bold tracking-widest text-on-surface-variant uppercase">Email Address</label>
+                    <input id="email" name="email" value={formData.email} onChange={handleChange} className="w-full bg-surface-container-low border-0 border-b-2 border-outline focus:border-secondary focus:ring-0 transition-all px-0 py-3 text-on-surface font-medium" placeholder="email@example.com" type="email" aria-required="true" />
                   </div>
                   <div className="space-y-2">
-                    <label className="block text-xs font-bold tracking-widest text-on-surface-variant uppercase">Contact Number</label>
-                    <input name="contact" value={formData.contact} onChange={handleChange} className="w-full bg-surface-container-low border-0 border-b-2 border-outline focus:border-secondary focus:ring-0 transition-all px-0 py-3 text-on-surface font-medium" type="tel" placeholder="+63 917 123 4567" />
+                    <label htmlFor="contact" className="block text-xs font-bold tracking-widest text-on-surface-variant uppercase">Contact Number</label>
+                    <input id="contact" name="contact" value={formData.contact} onChange={handleChange} className="w-full bg-surface-container-low border-0 border-b-2 border-outline focus:border-secondary focus:ring-0 transition-all px-0 py-3 text-on-surface font-medium" type="tel" placeholder="+63 917 123 4567" aria-required="true" />
                   </div>
                 </div>
               </div>

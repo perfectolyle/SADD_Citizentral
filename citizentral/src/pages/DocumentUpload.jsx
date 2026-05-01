@@ -5,19 +5,33 @@ import CitizenLayout from '../layouts/CitizenLayout';
 
 export default function DocumentUpload() {
   const navigate = useNavigate();
-  const { activeRequest, advanceStep } = useProcess();
+  const { activeRequest, advanceStep, uploadDocument } = useProcess();
   
   // Local state to simulate files being uploaded/pending
   const [docs, setDocs] = useState({
-    philId: 'uploaded',
+    philId: 'pending',
     psaBirth: 'pending',
-    leaseContract: 'rejected'
+    leaseContract: 'pending'
   });
 
-  const handleSimulatedUpload = (docKey) => {
-    // In a real app, this would be an actual file input trigger.
-    // Here we're just automatically marking it as verified to fulfill the "interactive" request.
-    setDocs({ ...docs, [docKey]: 'uploaded' });
+  const handleUpload = async (e, docKey, label) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    if (!activeRequest?.id) {
+      alert("No active request found.");
+      return;
+    }
+
+    setDocs(prev => ({ ...prev, [docKey]: 'uploading' }));
+    
+    const res = await uploadDocument(activeRequest.id, file, label);
+    if (res && res.success) {
+      setDocs(prev => ({ ...prev, [docKey]: 'uploaded' }));
+    } else {
+      alert("Upload failed. Please try again.");
+      setDocs(prev => ({ ...prev, [docKey]: 'rejected' }));
+    }
   };
 
   const allVerified = docs.philId === 'uploaded' && docs.psaBirth === 'uploaded' && docs.leaseContract === 'uploaded';
@@ -111,15 +125,21 @@ export default function DocumentUpload() {
                         <span className="bg-secondary/10 text-secondary text-[11px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full border border-secondary/20 whitespace-nowrap">Uploaded</span>
                         <button onClick={() => setDocs({...docs, philId: 'pending'})} className="p-2 text-outline hover:text-error hover:bg-error-container/20 rounded-full transition-all cursor-pointer"><span className="material-symbols-outlined">delete</span></button>
                       </>
-                    ) : docs.philId === 'pending' ? (
+                    ) : docs.philId === 'pending' || docs.philId === 'uploading' ? (
                       <>
-                        <span className="bg-surface-container-highest text-on-surface-variant text-[11px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full">Pending</span>
-                        <button onClick={() => handleSimulatedUpload('philId')} className="text-primary hover:text-primary-fixed-dim font-bold text-sm underline-offset-4 hover:underline transition-all cursor-pointer whitespace-nowrap">Upload Now</button>
+                        <span className="bg-surface-container-highest text-on-surface-variant text-[11px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full">{docs.philId === 'uploading' ? 'Uploading...' : 'Pending'}</span>
+                        <label className="text-primary hover:text-primary-fixed-dim font-bold text-sm underline-offset-4 hover:underline transition-all cursor-pointer whitespace-nowrap">
+                          Upload Now
+                          <input type="file" className="hidden" onChange={(e) => handleUpload(e, 'philId', 'National ID (PhilID)')} />
+                        </label>
                       </>
                     ) : (
                       <>
                         <span className="bg-error-container/30 text-error text-[11px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full">Rejected</span>
-                        <button onClick={() => handleSimulatedUpload('philId')} className="bg-primary text-on-primary px-5 py-2 rounded-lg font-bold text-xs uppercase tracking-wider shadow-sm hover:opacity-90 transition-opacity cursor-pointer">Re-upload</button>
+                        <label className="bg-primary text-on-primary px-5 py-2 rounded-lg font-bold text-xs uppercase tracking-wider shadow-sm hover:opacity-90 transition-opacity cursor-pointer">
+                          Re-upload
+                          <input type="file" className="hidden" onChange={(e) => handleUpload(e, 'philId', 'National ID (PhilID)')} />
+                        </label>
                       </>
                     )}
                   </div>
@@ -154,15 +174,21 @@ export default function DocumentUpload() {
                         <span className="bg-secondary/10 text-secondary text-[11px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full border border-secondary/20 whitespace-nowrap">Uploaded</span>
                         <button onClick={() => setDocs({...docs, psaBirth: 'pending'})} className="p-2 text-outline hover:text-error hover:bg-error-container/20 rounded-full transition-all cursor-pointer"><span className="material-symbols-outlined">delete</span></button>
                       </>
-                    ) : docs.psaBirth === 'pending' ? (
+                    ) : docs.psaBirth === 'pending' || docs.psaBirth === 'uploading' ? (
                       <>
-                        <span className="bg-surface-container-highest text-on-surface-variant text-[11px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full">Pending</span>
-                        <button onClick={() => handleSimulatedUpload('psaBirth')} className="text-primary hover:text-primary-fixed-dim font-bold text-sm underline-offset-4 hover:underline transition-all cursor-pointer whitespace-nowrap">Upload Now</button>
+                        <span className="bg-surface-container-highest text-on-surface-variant text-[11px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full">{docs.psaBirth === 'uploading' ? 'Uploading...' : 'Pending'}</span>
+                        <label className="text-primary hover:text-primary-fixed-dim font-bold text-sm underline-offset-4 hover:underline transition-all cursor-pointer whitespace-nowrap">
+                          Upload Now
+                          <input type="file" className="hidden" onChange={(e) => handleUpload(e, 'psaBirth', 'PSA Birth Certificate')} />
+                        </label>
                       </>
                     ) : (
                       <>
                         <span className="bg-error-container/30 text-error text-[11px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full">Rejected</span>
-                        <button onClick={() => handleSimulatedUpload('psaBirth')} className="bg-primary text-on-primary px-5 py-2 rounded-lg font-bold text-xs uppercase tracking-wider shadow-sm hover:opacity-90 transition-opacity cursor-pointer">Re-upload</button>
+                        <label className="bg-primary text-on-primary px-5 py-2 rounded-lg font-bold text-xs uppercase tracking-wider shadow-sm hover:opacity-90 transition-opacity cursor-pointer">
+                          Re-upload
+                          <input type="file" className="hidden" onChange={(e) => handleUpload(e, 'psaBirth', 'PSA Birth Certificate')} />
+                        </label>
                       </>
                     )}
                   </div>
@@ -198,15 +224,21 @@ export default function DocumentUpload() {
                         <span className="bg-secondary/10 text-secondary text-[11px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full border border-secondary/20 whitespace-nowrap">Uploaded</span>
                         <button onClick={() => setDocs({...docs, leaseContract: 'pending'})} className="p-2 text-outline hover:text-error hover:bg-error-container/20 rounded-full transition-all cursor-pointer"><span className="material-symbols-outlined">delete</span></button>
                       </>
-                    ) : docs.leaseContract === 'pending' ? (
+                    ) : docs.leaseContract === 'pending' || docs.leaseContract === 'uploading' ? (
                       <>
-                        <span className="bg-surface-container-highest text-on-surface-variant text-[11px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full">Pending</span>
-                        <button onClick={() => handleSimulatedUpload('leaseContract')} className="text-primary hover:text-primary-fixed-dim font-bold text-sm underline-offset-4 hover:underline transition-all cursor-pointer whitespace-nowrap">Upload Now</button>
+                        <span className="bg-surface-container-highest text-on-surface-variant text-[11px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full">{docs.leaseContract === 'uploading' ? 'Uploading...' : 'Pending'}</span>
+                        <label className="text-primary hover:text-primary-fixed-dim font-bold text-sm underline-offset-4 hover:underline transition-all cursor-pointer whitespace-nowrap">
+                          Upload Now
+                          <input type="file" className="hidden" onChange={(e) => handleUpload(e, 'leaseContract', 'Lease Contract')} />
+                        </label>
                       </>
                     ) : (
                       <>
                         <span className="bg-error-container/30 text-error text-[11px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full">Rejected</span>
-                        <button onClick={() => handleSimulatedUpload('leaseContract')} className="bg-primary text-on-primary px-5 py-2 rounded-lg font-bold text-xs uppercase tracking-wider shadow-sm hover:opacity-90 transition-opacity cursor-pointer">Re-upload</button>
+                        <label className="bg-primary text-on-primary px-5 py-2 rounded-lg font-bold text-xs uppercase tracking-wider shadow-sm hover:opacity-90 transition-opacity cursor-pointer">
+                          Re-upload
+                          <input type="file" className="hidden" onChange={(e) => handleUpload(e, 'leaseContract', 'Lease Contract')} />
+                        </label>
                       </>
                     )}
                   </div>

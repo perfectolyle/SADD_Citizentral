@@ -1,10 +1,17 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
+import { useProcess } from '../hooks/useProcess';
+import { useEffect } from 'react';
 import CitizenLayout from '../layouts/CitizenLayout';
 
 export default function CitizenDashboard() {
   const { user } = useAuth();
+  const { allRequests, refreshRequests } = useProcess();
   
+  useEffect(() => {
+    refreshRequests('citizen');
+  }, []);
+
   const today = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 
   return (
@@ -14,7 +21,7 @@ export default function CitizenDashboard() {
         <p className="label-sm text-on-surface-variant mb-4 font-bold text-xs uppercase tracking-widest">{today}</p>
         <h1 className="text-5xl font-extrabold tracking-tighter text-primary">Mabuhay, {user?.name?.split(' ')[0] || "Citizen"}!</h1>
         <p className="text-lg text-on-surface-variant mt-4 max-w-2xl font-medium">
-          Welcome back to your civic command center. You have <span className="font-bold text-primary">2 pending approvals</span> and your new Passport is ready for delivery.
+          Welcome back to your civic command center.
         </p>
       </section>
 
@@ -31,35 +38,26 @@ export default function CitizenDashboard() {
           </div>
           
           <div className="space-y-4">
-            {/* Request Item */}
-            <Link to="/status" className="flex items-center gap-6 p-4 rounded-xl bg-surface-container-low group hover:bg-surface-container transition-colors cursor-pointer w-full text-left">
-              <div className="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-primary">
-                <span className="material-symbols-outlined font-bold">badge</span>
-              </div>
-              <div className="flex-1">
-                <h4 className="font-bold text-on-surface">Digital National ID Renewal</h4>
-                <p className="text-sm text-on-surface-variant">Submitted 2 days ago • Stage 3 of 4</p>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold uppercase tracking-tight hidden sm:block">Processing</span>
-                <span className="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chevron_right</span>
-              </div>
-            </Link>
-            
-            {/* Request Item */}
-            <Link to="/status" className="flex items-center gap-6 p-4 rounded-xl bg-surface-container-low group hover:bg-surface-container transition-colors cursor-pointer w-full text-left">
-              <div className="w-12 h-12 rounded-full bg-tertiary-container flex items-center justify-center text-tertiary">
-                <span className="material-symbols-outlined font-bold">home_work</span>
-              </div>
-              <div className="flex-1">
-                <h4 className="font-bold text-on-surface">Business Permit Application</h4>
-                <p className="text-sm text-on-surface-variant">Awaiting Document Verification</p>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="px-3 py-1 rounded-full bg-error-container text-on-error-container text-xs font-bold uppercase tracking-tight hidden sm:block">Action Required</span>
-                <span className="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chevron_right</span>
-              </div>
-            </Link>
+            {allRequests.length === 0 ? (
+              <p className="text-on-surface-variant">No active requests.</p>
+            ) : (
+              allRequests.map(req => (
+                <Link key={req.id} to={`/status?id=${req.id}`} className={`flex items-center gap-6 p-4 rounded-xl transition-colors cursor-pointer w-full text-left group ${req.status === 'Incomplete' ? 'bg-error-container/20 border border-error/30 hover:bg-error-container/40' : 'bg-surface-container-low hover:bg-surface-container'}`}>
+                  <div className={`w-12 h-12 rounded-full flex items-center justify-center font-bold shrink-0 ${req.status === 'Incomplete' ? 'bg-error text-on-error' : 'bg-primary-container text-primary'}`}>
+                    <span className="material-symbols-outlined font-bold">{req.status === 'Incomplete' ? 'warning' : 'badge'}</span>
+                  </div>
+                  <div className="flex-1">
+                    <h4 className="font-bold text-on-surface">{req.service_type?.name || 'Service Request'}</h4>
+                    <p className="text-sm text-on-surface-variant">Tracking: {req.tracking_code}</p>
+                    {req.status === 'Incomplete' && <p className="text-xs text-error font-medium mt-1">Deficiency Detected. Please re-upload documents.</p>}
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-tight hidden sm:block ${req.status === 'Incomplete' ? 'bg-error text-on-error' : 'bg-secondary-container text-on-secondary-container'}`}>{req.status}</span>
+                    <span className="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chevron_right</span>
+                  </div>
+                </Link>
+              ))
+            )}
           </div>
         </div>
 

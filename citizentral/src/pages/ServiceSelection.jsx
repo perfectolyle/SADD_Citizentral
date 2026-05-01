@@ -71,20 +71,20 @@ const SERVICES_DB = [
 
 export default function ServiceSelection() {
   const navigate = useNavigate();
-  const { startServiceRequest } = useProcess();
+  const { startServiceRequest, services } = useProcess();
   const [searchTerm, setSearchTerm] = useState('');
   const [activeCategory, setActiveCategory] = useState('All Services');
 
-  const handleApply = (serviceName) => {
-    startServiceRequest({ name: serviceName });
+  const handleApply = (service) => {
+    startServiceRequest(service);
     navigate('/smart-form');
   };
 
-  const categories = ['All Services', 'Identity & Records', 'Business & Taxes', 'Health & Social', 'Transportation'];
+  const categories = ['All Services', 'Business Permit and Licensing Office', 'City Health Office', 'Zoning Department'];
 
-  const filteredServices = SERVICES_DB.filter(service => {
-    const matchesSearch = service.title.toLowerCase().includes(searchTerm.toLowerCase()) || service.desc.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesCategory = activeCategory === 'All Services' || service.category === activeCategory;
+  const filteredServices = services.filter(service => {
+    const matchesSearch = service.name.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesCategory = activeCategory === 'All Services' || service.department?.name === activeCategory;
     return matchesSearch && matchesCategory;
   });
 
@@ -140,35 +140,16 @@ export default function ServiceSelection() {
           )}
 
           {filteredServices.map(service => {
-            if (service.featured) {
-              return (
-                <div key={service.id} className="md:col-span-2 group bg-surface-container-lowest border border-outline/5 rounded-3xl p-10 transition-all hover:bg-surface-container hover:-translate-y-2 flex flex-col md:flex-row gap-10 shadow-sm hover:shadow-md">
-                  <div className="md:w-1/2 flex flex-col items-start">
-                    <div className="w-14 h-14 bg-primary-container flex items-center justify-center rounded-2xl mb-8 group-hover:scale-110 transition-transform">
-                      <span className="material-symbols-outlined text-primary text-3xl">{service.icon}</span>
-                    </div>
-                    <h3 className="text-3xl font-bold tracking-tighter mb-4 text-on-surface">{service.title}</h3>
-                    <p className="text-on-surface-variant text-base leading-relaxed mb-8 font-normal">{service.desc}</p>
-                    <button onClick={() => handleApply(service.title)} className="px-10 py-4 mt-auto bg-primary text-on-primary rounded-xl font-bold text-sm shadow-md hover:shadow-xl transition-all cursor-pointer">Start Registration</button>
-                  </div>
-                  <div className="md:w-1/2 relative overflow-hidden rounded-2xl min-h-[200px] border border-outline/10">
-                    <img alt={service.title} className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5mG_ynliFfDuz9ZTFXakn3ghffeDdo1JzFMxARY_iYT9OIAtVtZY-0tjuJ2nKum_kdsS5yVH98braHTlgyd2x6TSWLonE3CFgIkpTHtiDjxITL6AvQZe5YYF01lIuyvY2W5WmpeUJqHaavRhHzlIYEYTNb3WqerVKG7nxR5zQqfgchvplZBxYY82FK9zXa17eCuY5uVvoHrCbNHKxBUUEqZsTtLWVW4S_LELI6mPmHmSGoSefClKvW3SBZdyNmh4QS2xa7dLmZ7Y" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/80 to-transparent"></div>
-                  </div>
-                </div>
-              )
-            }
-
             return (
               <div key={service.id} className="group bg-surface-container-lowest border border-outline/5 rounded-3xl p-8 transition-all hover:bg-surface-container hover:-translate-y-2 flex flex-col min-h-[320px] shadow-sm hover:shadow-md">
                 <div className="w-14 h-14 bg-surface-container-high flex items-center justify-center rounded-2xl mb-8 group-hover:scale-110 transition-transform">
-                  <span className={`material-symbols-outlined text-3xl ${service.category === 'Business & Taxes' ? 'text-tertiary' : 'text-on-surface'}`}>{service.icon}</span>
+                  <span className={`material-symbols-outlined text-3xl text-primary`}>home_repair_service</span>
                 </div>
-                <h3 className="text-2xl font-bold tracking-tight mb-3 text-on-surface">{service.title}</h3>
-                <p className="text-on-surface-variant text-sm leading-relaxed mb-8 font-normal">{service.desc}</p>
+                <h3 className="text-2xl font-bold tracking-tight mb-3 text-on-surface">{service.name}</h3>
+                <p className="text-on-surface-variant text-sm leading-relaxed mb-8 font-normal">{service.department?.name}</p>
                 <div className="mt-auto flex items-center justify-between">
-                  <span className={`text-xs font-bold uppercase ${service.time === 'High Demand' ? 'text-error' : 'text-secondary'}`}>{service.time}</span>
-                  <button onClick={() => handleApply(service.title)} className="px-6 py-2.5 bg-surface-container-highest text-primary rounded-lg font-bold text-sm hover:bg-primary hover:text-on-primary transition-all cursor-pointer">Apply</button>
+                  <span className={`text-xs font-bold uppercase text-secondary`}>Fee: ₱{service.fee}</span>
+                  <button onClick={() => handleApply(service)} className="px-6 py-2.5 bg-surface-container-highest text-primary rounded-lg font-bold text-sm hover:bg-primary hover:text-on-primary transition-all cursor-pointer">Apply</button>
                 </div>
               </div>
             )
