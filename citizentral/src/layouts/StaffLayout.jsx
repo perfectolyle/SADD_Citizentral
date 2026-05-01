@@ -120,9 +120,9 @@ export default function StaffLayout({ children }) {
         <div className="fixed inset-0 bg-black/50 z-40 lg:hidden" onClick={() => setMobileMenuOpen(false)}></div>
       )}
 
-      <div className="flex pt-20">
+      <div className="pt-20">
         {/* SideNavBar */}
-        <aside className={`fixed lg:sticky left-0 top-20 h-[calc(100vh-5rem)] w-64 bg-surface-container-low flex flex-col p-4 gap-2 border-r border-outline-variant/20 z-40 transition-transform duration-300 ease-in-out lg:translate-x-0 ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+        <aside className={`fixed left-0 top-20 h-[calc(100vh-5rem)] w-64 bg-surface-container-low flex flex-col p-4 gap-2 border-r border-outline-variant/20 z-40 transition-transform duration-300 ease-in-out lg:translate-x-0 ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}>
           <div className="mb-6 px-2">
             <h2 className="font-inter text-sm font-bold text-primary tracking-tight uppercase">Service Portal</h2>
             <p className="text-xs text-on-surface-variant font-medium opacity-70">
@@ -165,7 +165,7 @@ export default function StaffLayout({ children }) {
         </aside>
 
         {/* Main Content Canvas */}
-        <main className="w-full lg:flex-1 p-4 sm:p-6 lg:p-8 min-h-[calc(100vh-5rem)]">
+        <main className="lg:ml-64 p-4 sm:p-6 lg:p-8 min-h-[calc(100vh-5rem)]">
           {children}
         </main>
       </div>

@@ -5,13 +5,14 @@ import { useAuth } from '../hooks/useAuth';
 export default function Register() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [philsysId, setPhilsysId] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [agreed, setAgreed] = useState(false);
   const { register } = useAuth();
 
-  const handleRegister = (e) => {
+  const handleRegister = async (e) => {
     e.preventDefault();
     setError('');
     
@@ -25,7 +26,7 @@ export default function Register() {
       return;
     }
 
-    const res = register({ name, email, password });
+    const res = await register({ name, email, password, philsys_id: philsysId });
     if (!res.success) {
       setError(res.message);
     }
@@ -93,7 +94,7 @@ export default function Register() {
             </header>
 
             {error && (
-              <div className="mb-6 p-4 bg-error-container text-on-error-container rounded-lg text-sm">
+              <div className="mb-6 p-4 bg-error-container text-on-error-container rounded-lg text-sm" aria-live="polite" role="alert">
                 {error}
               </div>
             )}
@@ -110,6 +111,20 @@ export default function Register() {
                     onChange={(e) => setName(e.target.value)}
                   />
                   <span className="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline/40">badge</span>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2 ml-1">PhilSys ID (Optional)</label>
+                <div className="relative">
+                  <input 
+                    className="w-full bg-surface-container-low border-0 border-b-2 border-outline-variant focus:border-primary focus:ring-0 px-4 py-3 text-on-surface placeholder:text-outline/40 transition-colors" 
+                    placeholder="1111-2222-3333-4444" 
+                    type="text"
+                    value={philsysId}
+                    onChange={(e) => setPhilsysId(e.target.value)}
+                  />
+                  <span className="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline/40">fingerprint</span>
                 </div>
               </div>
 

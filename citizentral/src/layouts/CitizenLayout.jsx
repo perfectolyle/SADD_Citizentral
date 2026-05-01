@@ -119,14 +119,14 @@ export default function CitizenLayout({ children }) {
         </div>
       </header>
 
-      <div className="flex pt-20">
+      <div className="pt-20">
         {/* Mobile Sidebar Overlay */}
         {mobileMenuOpen && (
           <div className="fixed inset-0 bg-black/50 z-40 lg:hidden" onClick={() => setMobileMenuOpen(false)}></div>
         )}
 
         {/* SideNavBar */}
-        <aside className={`fixed lg:sticky left-0 top-20 h-[calc(100vh-5rem)] w-64 bg-surface-container-lowest flex flex-col p-4 gap-2 border-r border-outline/10 z-40 transition-transform duration-300 ease-in-out lg:translate-x-0 ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+        <aside className={`fixed left-0 top-20 h-[calc(100vh-5rem)] w-64 bg-surface-container-lowest flex flex-col p-4 gap-2 border-r border-outline/10 z-40 transition-transform duration-300 ease-in-out lg:translate-x-0 ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}>
           <div className="px-4 py-6 mb-2">
             <p className="font-inter text-xs font-bold text-primary uppercase tracking-widest mb-1">Service Portal</p>
             <h3 className="text-on-surface font-bold truncate">{user?.name || "Verified Citizen"}</h3>
@@ -173,7 +173,7 @@ export default function CitizenLayout({ children }) {
         </aside>
 
         {/* Main Content Canvas */}
-        <main className="w-full lg:flex-1 p-4 sm:p-6 lg:p-12">
+        <main className="lg:ml-64 p-4 sm:p-6 lg:p-12">
           {children}
         </main>
       </div>
