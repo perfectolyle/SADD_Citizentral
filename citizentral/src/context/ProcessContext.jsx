@@ -1,6 +1,7 @@
 import { createContext, useState, useEffect } from 'react';
 import api from '../lib/api';
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const ProcessContext = createContext();
 
 export function ProcessProvider({ children }) {
@@ -135,7 +136,7 @@ export function ProcessProvider({ children }) {
 
   const updateRequestStatus = async (id, newStatus, feedback = '') => {
     try {
-      await api.put(`/admin/requests/${id}/status`, { status: newStatus });
+      await api.put(`/admin/requests/${id}/status`, { status: newStatus, feedback });
       await refreshRequests('admin');
     } catch (err) {
       console.error('Failed to update status', err);
@@ -155,9 +156,15 @@ export function ProcessProvider({ children }) {
   };
 
   /** USE CASE: Verify Documents (Staff) */
-  const verifyDocument = async (docId, isVerified) => {
+  const verifyDocument = async (docId, isVerified, isRejected = false, rejectionReason = null) => {
     try {
-      const res = await api.put(`/admin/documents/${docId}/verify`, { is_verified: isVerified });
+      const payload = {
+        is_verified: isVerified,
+        is_rejected: isRejected,
+        rejection_reason: rejectionReason
+      };
+        
+      const res = await api.put(`/admin/documents/${docId}/verify`, payload);
       await refreshRequests('admin');
       return res.data;
     } catch (err) {

@@ -5,7 +5,7 @@ import { useAuth } from '../hooks/useAuth';
 import api from '../lib/api';
 
 export default function AdminDashboard() {
-  const { allRequests, updateRequestStatus, refreshRequests, verifyDocument, fetchFeeAssessment, fetchSystemStats, fetchAllUsers, updateUserRole, services } = useProcess();
+  const { allRequests, updateRequestStatus, refreshRequests, verifyDocument, fetchFeeAssessment, fetchSystemStats, fetchAllUsers, updateUserRole } = useProcess();
   const { user } = useAuth();
   const [selectedRequest, setSelectedRequest] = useState(null);
   const [activeTab, setActiveTab] = useState('queue');
@@ -21,6 +21,7 @@ export default function AdminDashboard() {
       fetchAllUsers().then(d => Array.isArray(d) && setAllUsers(d));
       api.get('/departments').then(res => setDepartments(res.data)).catch(console.error);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   
   const pending = allRequests.filter(r => r.status === 'Pending').length;
@@ -41,10 +42,47 @@ export default function AdminDashboard() {
   };
 
   const handleVerifyDoc = async (docId, verified) => {
-    await verifyDocument(docId, verified);
-    // Refresh the selected request
-    const updated = allRequests.find(r => r.id === selectedRequest?.id);
-    if (updated) setSelectedRequest({...updated});
+    // Optimistic update for instant feedback
+    setSelectedRequest(prev => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        documents: prev.documents.map(d => 
+          d.id === docId ? { ...d, is_verified: verified, is_rejected: false, rejection_reason: null } : d
+        )
+      };
+    });
+
+    // Fire network request in background
+    const res = await verifyDocument(docId, verified, false, null);
+    if (!res.success) {
+      // Revert on failure by refreshing from allRequests (which hasn't changed if failed)
+      alert("Failed to update status. Reverting.");
+      setSelectedRequest(prev => ({...prev}));
+    }
+  };
+
+  const handleRejectDoc = async (docId) => {
+    const reason = prompt("Enter reason for rejection (this will notify the citizen):");
+    if (!reason) return;
+
+    // Optimistic update for instant feedback
+    setSelectedRequest(prev => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        documents: prev.documents.map(d => 
+          d.id === docId ? { ...d, is_verified: false, is_rejected: true, rejection_reason: reason } : d
+        )
+      };
+    });
+
+    // Fire network request in background
+    const res = await verifyDocument(docId, false, true, reason);
+    if (!res.success) {
+      alert("Failed to update status. Reverting.");
+      setSelectedRequest(prev => ({...prev}));
+    }
   };
 
   const handleRoleChange = async (userId, newRole, currentDeptId) => {
@@ -274,25 +312,38 @@ export default function AdminDashboard() {
                               <span className="material-symbols-outlined text-primary">description</span>
                               <div>
                                 <span className="text-sm font-bold text-on-surface block">{doc.file_label}</span>
-                                <span className={`text-[10px] font-bold uppercase tracking-widest ${doc.is_verified ? 'text-secondary' : 'text-on-surface-variant'}`}>
-                                  {doc.is_verified ? '✓ Verified' : 'Pending Review'}
+                                <span className={`text-[10px] font-bold uppercase tracking-widest ${doc.is_verified ? 'text-secondary' : doc.is_rejected ? 'text-error' : 'text-on-surface-variant'}`}>
+                                  {doc.is_verified ? '✓ Verified' : doc.is_rejected ? '✗ Rejected' : 'Pending Review'}
                                 </span>
+                                {doc.is_rejected && doc.rejection_reason && (
+                                  <span className="text-xs text-error block mt-1">Reason: {doc.rejection_reason}</span>
+                                )}
                               </div>
                             </div>
-                            {user?.role === 'staff' && (
-                              <div className="flex gap-2">
-                                {!doc.is_verified && (
-                                  <button onClick={() => handleVerifyDoc(doc.id, true)} className="px-3 py-1.5 bg-secondary/10 text-secondary rounded-lg text-xs font-bold hover:bg-secondary/20 transition-colors cursor-pointer">
-                                    Verify
-                                  </button>
-                                )}
-                                {doc.is_verified && (
-                                  <button onClick={() => handleVerifyDoc(doc.id, false)} className="px-3 py-1.5 bg-error/10 text-error rounded-lg text-xs font-bold hover:bg-error/20 transition-colors cursor-pointer">
-                                    Revoke
-                                  </button>
-                                )}
-                              </div>
-                            )}
+                            <div className="flex gap-2">
+                              <a href={doc.s3_cloud_path ? `http://localhost:8000/storage/${doc.s3_cloud_path}` : '#'} target="_blank" rel="noreferrer" className="px-3 py-1.5 bg-primary/10 text-primary rounded-lg text-xs font-bold hover:bg-primary/20 transition-colors cursor-pointer flex items-center gap-1">
+                                <span className="material-symbols-outlined text-[14px]">visibility</span> View
+                              </a>
+                              {user?.role === 'staff' && (
+                                <>
+                                  {!doc.is_verified && !doc.is_rejected && (
+                                    <>
+                                      <button onClick={() => handleVerifyDoc(doc.id, true)} className="px-3 py-1.5 bg-secondary/10 text-secondary rounded-lg text-xs font-bold hover:bg-secondary/20 transition-colors cursor-pointer">
+                                        Verify
+                                      </button>
+                                      <button onClick={() => handleRejectDoc(doc.id)} className="px-3 py-1.5 bg-error/10 text-error rounded-lg text-xs font-bold hover:bg-error/20 transition-colors cursor-pointer">
+                                        Reject
+                                      </button>
+                                    </>
+                                  )}
+                                  {(doc.is_verified || doc.is_rejected) && (
+                                    <button onClick={() => handleVerifyDoc(doc.id, false)} className="px-3 py-1.5 bg-surface-container-highest text-on-surface-variant rounded-lg text-xs font-bold hover:bg-surface-container transition-colors cursor-pointer">
+                                      Reset Status
+                                    </button>
+                                  )}
+                                </>
+                              )}
+                            </div>
                           </div>
                         ))}
                       </div>

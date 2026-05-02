@@ -74,7 +74,7 @@ export default function DocumentUpload() {
             
             {/* Drag and Drop Zone */}
             <section className="bg-surface-container rounded-2xl p-12 text-center group cursor-pointer hover:bg-surface-container-high transition-all border-2 border-dashed border-outline-variant/30 hover:border-primary/30 relative overflow-hidden">
-              <input type="file" className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" onChange={() => handleSimulatedUpload('psaBirth')} />
+              <input type="file" className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" onChange={(e) => handleUpload(e, 'psaBirth', 'PSA Birth Certificate')} />
               <div className="flex flex-col items-center relative z-0">
                 <div className="w-20 h-20 bg-surface-container-highest rounded-full flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform shadow-sm">
                   <span className="material-symbols-outlined text-4xl">cloud_upload</span>

@@ -10,6 +10,7 @@ export default function CitizenDashboard() {
   
   useEffect(() => {
     refreshRequests('citizen');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const today = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });

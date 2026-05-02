@@ -193,24 +193,26 @@ class ServiceController extends Controller
         ]);
     }
 
-    /**
-     * USE CASE: Verify Documents (Frontline Staff)
-     * Staff can verify individual uploaded documents.
-     */
     public function verifyDocument(Request $request, $docId)
     {
         $request->validate([
             'is_verified' => 'required|boolean',
+            'is_rejected' => 'required|boolean',
+            'rejection_reason' => 'nullable|string',
         ]);
 
         $doc = RequirementDocument::findOrFail($docId);
+        
         $doc->is_verified = $request->is_verified;
+        $doc->is_rejected = $request->is_rejected;
+        $doc->rejection_reason = $request->rejection_reason;
+
         $doc->save();
 
         return response()->json([
             'success' => true,
             'document' => $doc,
-            'message' => $request->is_verified ? 'Document verified.' : 'Document flagged as unverified.',
+            'message' => 'Document status updated successfully.',
         ]);
     }
 

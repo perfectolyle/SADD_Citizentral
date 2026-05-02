@@ -18,6 +18,8 @@ return new class extends Migration
             $table->string('file_label');
             $table->string('s3_cloud_path');
             $table->boolean('is_verified')->default(false);
+            $table->boolean('is_rejected')->default(false);
+            $table->string('rejection_reason')->nullable();
             $table->timestamps();
         });
     }
